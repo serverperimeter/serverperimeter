@@ -106,25 +106,32 @@ pub fn protected_nets(server_ip: &str, cloudflare_file: &str, local: &[String]) 
 
 /// Addresses on the interfaces, IPv6 first, link-local included.
 pub fn local_addrs() -> Vec<String> {
-    let mut out = Vec::new();
-    for line in std::fs::read_to_string("/proc/net/if_inet6").unwrap_or_default().lines() {
-        if let Some(a) = line.split_whitespace().next().and_then(|h| u128::from_str_radix(h, 16).ok()) {
-            out.push(std::net::Ipv6Addr::from(a).to_string());
-        }
+    let (mut six, mut four) = (Vec::new(), Vec::new());
+    let mut list: *mut libc::ifaddrs = std::ptr::null_mut();
+    // SAFETY: getifaddrs fills `list` when it returns 0
+    if unsafe { libc::getifaddrs(&mut list) } != 0 {
+        eprintln!("serverperimeter: own addresses not read: {}", std::io::Error::last_os_error());
+        return six;
     }
-    let mut prev: Option<&str> = None;
-    let trie = std::fs::read_to_string("/proc/net/fib_trie").unwrap_or_default();
-    for line in trie.lines() {
-        let s = line.trim();
-        if let Some(a) = s.strip_prefix("|--") {
-            prev = Some(a.trim());
-        } else if s.contains("/32 host LOCAL") {
-            if let Some(a) = prev {
-                out.push(a.to_string());
+    let mut at = list;
+    while !at.is_null() {
+        // SAFETY: an entry of the list, which is freed below; the family says what `ifa_addr` points to
+        unsafe {
+            let addr = (*at).ifa_addr;
+            if !addr.is_null() {
+                match i32::from((*addr).sa_family) {
+                    libc::AF_INET6 => six.push(std::net::Ipv6Addr::from((*addr.cast::<libc::sockaddr_in6>()).sin6_addr.s6_addr).to_string()),
+                    libc::AF_INET => four.push(std::net::Ipv4Addr::from(u32::from_be((*addr.cast::<libc::sockaddr_in>()).sin_addr.s_addr)).to_string()),
+                    _ => {}
+                }
             }
+            at = (*at).ifa_next;
         }
     }
-    out
+    // SAFETY: from getifaddrs, freed once
+    unsafe { libc::freeifaddrs(list) };
+    six.append(&mut four);
+    six
 }
 
 /// The map a rule is written to.
@@ -333,6 +340,13 @@ impl Matcher {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn own_addresses_are_read_from_the_system() {
+        let l = local_addrs();
+        assert!(l.iter().any(|a| a == "127.0.0.1"), "{l:?}");
+        assert!(l.iter().all(|a| a.parse::<std::net::IpAddr>().is_ok()), "{l:?}");
+    }
 
     fn rule(id: i64, kind: &str, value: &str, host: Option<&str>, action: &str) -> Rule {
         Rule {

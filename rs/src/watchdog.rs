@@ -13,12 +13,13 @@ use std::time::{Duration, Instant};
 
 fn tell(socket: &str, text: &str) -> std::io::Result<()> {
     let s = UnixDatagram::unbound()?;
+    #[cfg(target_os = "linux")]
     if let Some(name) = socket.strip_prefix('@') {
         use std::os::linux::net::SocketAddrExt;
         s.send_to_addr(text.as_bytes(), &std::os::unix::net::SocketAddr::from_abstract_name(name)?)?;
-    } else {
-        s.send_to(text.as_bytes(), socket)?;
+        return Ok(());
     }
+    s.send_to(text.as_bytes(), socket)?;
     Ok(())
 }
 

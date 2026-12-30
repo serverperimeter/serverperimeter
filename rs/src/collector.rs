@@ -311,28 +311,8 @@ fn drop_old(q: &mut VecDeque<Arc<Event>>, limit: f64) {
 
 /// The server's own addresses: the configured one, loopback, and what the interfaces carry.
 pub fn own_addresses(server_ip: &str) -> HashSet<String> {
-    let mut out: HashSet<String> = [server_ip, "127.0.0.1", "::1"].iter().map(|s| s.to_string()).collect();
-    for line in std::fs::read_to_string("/proc/net/if_inet6").unwrap_or_default().lines() {
-        if let Some(a) = line.split_whitespace().next().and_then(|h| u128::from_str_radix(h, 16).ok()) {
-            let a = std::net::Ipv6Addr::from(a).to_string();
-            if !a.starts_with("fe80") {
-                out.insert(a);
-            }
-        }
-    }
-    let mut prev: Option<&str> = None;
-    let trie = std::fs::read_to_string("/proc/net/fib_trie").unwrap_or_default();
-    for line in trie.lines() {
-        let s = line.trim();
-        if let Some(a) = s.strip_prefix("|--") {
-            prev = Some(a.trim());
-        } else if s.contains("/32 host LOCAL") {
-            if let Some(a) = prev {
-                out.insert(a.to_string());
-            }
-        }
-    }
-    out
+    let fixed = [server_ip, "127.0.0.1", "::1"].map(str::to_string);
+    fixed.into_iter().chain(crate::rules::local_addrs().into_iter().filter(|a| !a.starts_with("fe80"))).collect()
 }
 
 impl Collector {
