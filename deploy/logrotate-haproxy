@@ -1,0 +1,14 @@
+# /etc/logrotate.d/haproxy (replaces the file of the haproxy package, which rotates the same log)
+# dateext is required: the panel searches rotated logs named haproxy.log-YYYYMMDD.gz.
+/var/log/haproxy.log {
+    daily
+    rotate 7
+    dateext
+    missingok
+    notifempty
+    compress
+    sharedscripts
+    postrotate
+        systemctl kill -s HUP rsyslog.service >/dev/null 2>&1 || true
+    endscript
+}

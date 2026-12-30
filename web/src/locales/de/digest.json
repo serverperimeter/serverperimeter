@@ -1,0 +1,19 @@
+{
+  "title": "Tageszusammenfassung",
+  "on": "ein",
+  "off": "aus",
+  "enable": "Täglich die Zusammenfassung des Vortags senden",
+  "hour": "Sendezeit",
+  "hour_hint": "In der Zeitzone des Panels ({tz}).",
+  "telegram": "An Telegram senden (derselbe Chat wie Warnungen)",
+  "webhook": "An den Webhook senden (Ereignis digest)",
+  "email": "E-Mail-Adresse",
+  "email_hint": "Wird über den eigenen Mailserver des Servers (127.0.0.1:25) gesendet. Leer lassen, um keine E-Mail zu senden.",
+  "send_now": "Jetzt senden",
+  "saved": "Einstellung der Tageszusammenfassung gespeichert",
+  "sent": "Zusammenfassung gesendet",
+  "last": "Zuletzt gesendet: {when} ({result})",
+  "preview": "Vorschau",
+  "preview_hint": "Aus den echten Daten von gestern erstellt; genau diese Nachricht wird gesendet.",
+  "no_data": "Für gestern liegen keine Daten zum Datenverkehr vor."
+}

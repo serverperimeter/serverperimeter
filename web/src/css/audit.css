@@ -1,0 +1,36 @@
+/* Denetim kaydı (Ayarlar) ve basit moddaki "Son 24 saatte yapılanlar" paneli. */
+.au-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; border-bottom: 1px solid var(--line); }
+.au-bar label { display: grid; gap: 3px; min-width: 0; color: var(--mut); font-size: var(--t-sm); }
+.au-bar select.in { max-width: 240px; }
+.au-tbl td { white-space: normal; vertical-align: top; padding: 7px 8px; }
+.au-tbl .au-when, .au-tbl .au-undo { white-space: nowrap; }
+.au-tbl .au-who { min-width: 90px; overflow-wrap: anywhere; }
+.au-tbl .au-what { width: 50%; overflow-wrap: anywhere; line-height: 1.45; }
+.au-tbl .au-target { overflow-wrap: anywhere; }
+.au-tbl .au-fail td:first-child { box-shadow: inset 3px 0 0 var(--deny); }
+.tag.au-api { background: var(--acc-w); color: var(--acc-t); }
+.au-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.au-quote { margin: 0; overflow-wrap: anywhere; }
+
+.au-recent .au-line { overflow-wrap: anywhere; line-height: 1.45; }
+.au-recent .au-undone .au-text { text-decoration: line-through; color: var(--mut); }
+.au-recent li > .btn, .au-recent li > .tag { flex: none; }
+
+@media (max-width: 720px) {
+  .au .ph h3, .au-recent .ph h3 { white-space: normal; }
+  .au-bar label { flex: 1 1 140px; }
+  .au-bar .in, .au-bar select.in { width: 100%; max-width: none; }
+  .au-bar .seg { width: 100%; }
+  .au-bar .seg button { flex: 1 1 0; }
+  /* satır kart olur: üstte zaman, kişi ve geri alma, altında cümle; hedef cümlede de geçtiği için gizlenir */
+  .au-tbl, .au-tbl tbody { display: block; }
+  .au-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .au-tbl tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 10px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  .au-tbl td { display: block; padding: 0; border: 0; }
+  .au-tbl td.empty { grid-column: 1 / -1; padding: 18px 0; }
+  .au-tbl .au-what { grid-column: 1 / -1; grid-row: 2; width: auto; }
+  .au-tbl .au-target { display: none; }
+  .au-tbl .au-fail { box-shadow: inset 3px 0 0 var(--deny); }
+  .au-tbl .au-fail td:first-child { box-shadow: none; }
+  .au-recent .s-list li { flex-wrap: nowrap; align-items: flex-start; }
+}

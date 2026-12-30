@@ -1,0 +1,19 @@
+{
+  "title": "Daily summary",
+  "on": "on",
+  "off": "off",
+  "enable": "Send yesterday's summary every day",
+  "hour": "Send at",
+  "hour_hint": "In the panel time zone ({tz}).",
+  "telegram": "Send to Telegram (same chat as alerts)",
+  "webhook": "Send to the webhook (digest event)",
+  "email": "Email address",
+  "email_hint": "Sent through the server's own mail server (127.0.0.1:25). Leave empty to send no email.",
+  "send_now": "Send now",
+  "saved": "Daily summary setting saved",
+  "sent": "Summary sent",
+  "last": "Last sent: {when} ({result})",
+  "preview": "Preview",
+  "preview_hint": "Built from yesterday's real data; this is the message that will be sent.",
+  "no_data": "There is no traffic data for yesterday."
+}

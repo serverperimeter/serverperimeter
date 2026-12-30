@@ -1,0 +1,158 @@
+{
+  "title": "Eingehende Anfragen",
+  "period": "Zeitraum",
+  "min": "{n} Min.",
+  "last_min": {
+    "one": "Letzte Minute ({n})",
+    "other": "Letzte {n} Minuten"
+  },
+  "back": "Zurück zu jetzt",
+  "per_s": "{v} pro Sekunde",
+  "about": "etwa {v}",
+  "n_req": {
+    "one": "{v} Anfrage",
+    "other": "{v} Anfragen"
+  },
+  "s5": "Serverfehler (5xx)",
+  "why": "Sperrgründe",
+  "no_block": "In diesem Zeitraum wurde nichts gesperrt.",
+  "no_answer": "Der Server hat für diesen Zeitraum nicht geantwortet.",
+  "no_data": "Die Zählung begann um {v}; davor ist nichts bekannt.",
+  "partial": "Zählung seit {v}; dieser Zeitraum ist unvollständig",
+  "gone": "Keine Zählung für diesen Zeitraum",
+  "fig": {
+    "n": "Eingegangen",
+    "pass": "Zur Website durchgelassen",
+    "held": "Bei der Prüfung angehalten",
+    "out": "Gesperrt"
+  },
+  "fig_tip": {
+    "n": "Alle eingegangenen Anfragen. Klicken zeigt sie alle im Protokoll.",
+    "pass": "Anfragen, die die Website erreicht haben. Klicken zeigt nur diese im Protokoll.",
+    "held": "Anfragen, denen die Prüfseite gezeigt wurde. Klicken zeigt nur diese im Protokoll.",
+    "out": "Anfragen, die eine Regel oder die Ratenbegrenzung gestoppt hat. Klicken zeigt nur diese im Protokoll."
+  },
+  "chg": {
+    "same": "wie zuvor",
+    "new": "davor keine",
+    "times": "▲ das {v}-Fache des Zeitraums davor",
+    "tip": "Im gleich langen Zeitraum davor: {v}",
+    "none": "Kein Vergleich: Die Zählung reicht nicht bis in den Zeitraum davor."
+  },
+  "ver": {
+    "h": "Prüfung",
+    "tip": "Die Prüfseite testet, ob ein Besucher einen echten Browser nutzt. Die ersten zwei Zeilen zählen Anfragen, keine Personen.",
+    "shown": "Seite bei {v} Anfragen gezeigt",
+    "passed": "{v} Anfragen von bestätigten Besuchern",
+    "people": "{v} Adressen: {ok} bestanden, {none} ohne Antwort",
+    "people_tip": "Adressen, die die Seite in diesem Zeitraum gesehen haben. Ohne Antwort: Seit 1 Minute kam keine bestätigte Anfrage von derselben Adresse.",
+    "wait": "{v} Adressen sahen die Seite in der letzten Minute und gelten noch nicht als ohne Antwort.",
+    "nobody": "Keine Adresse sah die Seite",
+    "unknown": "Ohne Antwort: —",
+    "why_fixed": "Wird nur für Zeiträume berechnet, die bis jetzt reichen.",
+    "why_sampled": "Wegen hoher Last kam nur ein Teil der Anfragen im Browser an; die Adressen lassen sich nicht vollständig zählen.",
+    "why_short": "Dieser Bildschirm ist nicht seit Beginn des gewählten Zeitraums offen."
+  },
+  "st": {
+    "h": "Gegebene Antworten",
+    "tip": "2xx erfolgreich, 3xx Weiterleitung, 4xx Anfragefehler wie „nicht gefunden“, 403 nicht erlaubt, 5xx Serverfehler",
+    "pick": "Nur {v}-Antworten im Protokoll zeigen"
+  },
+  "ips": {
+    "h": "Verschiedene Adressen (IP)",
+    "tip": "Eine Schätzung des Servers; sie kann um etwa 3 Prozent abweichen.",
+    "blocked": "gesperrt: {v}",
+    "fresh": "neu: {v}",
+    "fresh_tip": "Adressen, die in diesem Zeitraum erstmals seit 24 Stunden gesehen wurden"
+  },
+  "data": {
+    "h": "Gesendete Daten",
+    "tip": "Gesamtgröße der an Besucher gesendeten Antworten"
+  },
+  "lat": {
+    "h": "Antwortzeit",
+    "tip": "Gemessen werden nur Anfragen, die die Website erreicht haben. Die Hälfte ist schneller als der erste Wert, 95 von 100 schneller als der zweite.",
+    "p50": "Hälfte: {v}",
+    "p95": "95 von 100: {v}",
+    "mean": "Durchschnitt: {v}"
+  },
+  "peak": {
+    "h": "Stärkste Sekunde",
+    "tip": "Die einzelne Sekunde mit den meisten Anfragen in diesem Zeitraum",
+    "v": "{v} Anfragen"
+  },
+  "chart": {
+    "aria": "Anfragen im Zeitverlauf: durchgelassen, angehalten und gesperrt",
+    "keys": "Diagramm der Anfragen im Zeitverlauf. Mit den Pfeiltasten bewegen, mit Umschalt einen Bereich markieren, mit Enter wählen, mit Esc abbrechen.",
+    "hint": "Ziehen wählt einen Bereich; Doppelklick oder Esc hebt ihn auf.",
+    "none": "keine Daten",
+    "say": "{at}: eingegangen {n}, durchgelassen {pass}, angehalten {held}, gesperrt {out}, Serverfehler {e5}"
+  },
+  "mark": {
+    "rise": "Plötzlicher Anstieg",
+    "e5": "Häufung von Serverfehlern",
+    "rule": "Neue Regel",
+    "rise_now": "Höchstwert pro Sekunde",
+    "rise_before": "Minute davor, pro Sekunde",
+    "rise_rule": "Regel: Die Anfragen in 10 Sekunden betragen mindestens das {x}-Fache des 10-Sekunden-Durchschnitts der Minute davor und mindestens {m} mehr.",
+    "e5_rule": "Regel: mindestens {m} Serverfehler in 10 Sekunden und mindestens {p} Prozent der durchgelassenen Anfragen.",
+    "more": "und {v} weitere Regeln",
+    "pick": "Klicken wählt diese Sekunden.",
+    "pick_rule": "Klicken wählt die 30 Sekunden vor und nach der Regel."
+  },
+  "side": {
+    "h": "Zeiträume nebeneinander vergleichen",
+    "note": "Alle Zahlen sind Anfragen pro Sekunde. ▲: mindestens das Doppelte des Durchschnitts im längsten Zeitraum.",
+    "up": "Mindestens das Doppelte des Durchschnitts im längsten Zeitraum",
+    "short": "Die Zählung reicht nicht so weit zurück."
+  },
+  "base": {
+    "v_normal": "Normal.",
+    "v_up": "Etwas mehr als üblich.",
+    "v_high": "Viel mehr als üblich.",
+    "v_down": "Etwas ruhiger als üblich.",
+    "v_low": "Viel weniger Anfragen als üblich.",
+    "v_few": "Zu wenige Anfragen für einen Vergleich.",
+    "v_none": "Keine früheren Daten zum Vergleich.",
+    "now": "Anfragen in den letzten 15 vollen Minuten: {v};",
+    "day": "gegenüber gestern zur selben Zeit {how}",
+    "week": "gegenüber letzter Woche zur selben Zeit {how}",
+    "no_day": "keine Daten für gestern",
+    "no_week": "keine Daten für letzte Woche",
+    "same": "gleich viele",
+    "zero": "neu (damals gab es keine)",
+    "more": "{p} mehr",
+    "less": "{p} weniger",
+    "times": "{v}-mal so viele",
+    "s5": "Serverfehler: {v} (gestern {d}, letzte Woche {w}).",
+    "unknown": "Ist das normal? — Der Vergleich konnte nicht geladen werden.",
+    "tip": "Normal: höchstens ein Viertel Abweichung von gestern oder letzter Woche. Viel mehr: mindestens das Doppelte von beiden."
+  },
+  "srv": {
+    "cpu": "CPU",
+    "mem": "Speicher",
+    "conn": "HAProxy-Verbindungen",
+    "high": "(hoch)",
+    "tip": "Aktueller Zustand des Servers; alle 10 Sekunden erneuert.",
+    "unknown": "Der Serverzustand konnte nicht geladen werden."
+  },
+  "heat": {
+    "h": "Websites: letzte 2 Minuten",
+    "aria": "Anfragen der meistbesuchten Websites in den letzten 2 Minuten; die Summen stehen in der Liste links",
+    "note": "Die 12 Websites mit den meisten Anfragen. Kräftigere Farbe bedeutet mehr Anfragen.",
+    "sampled": "Wegen hoher Last wurde nur ein Teil der Anfragen gezählt; die echten Zahlen sind höher.",
+    "since": "Gezählt seit {v}.",
+    "scale": "jede Spalte: 2 Sekunden",
+    "pick": "Nur Anfragen an {v} im Protokoll zeigen"
+  },
+  "tv": {
+    "open": "Wandanzeige",
+    "open_tip": "Vollbild mit großen Zahlen; Esc beendet es",
+    "sites": "Meistbesuchte Websites, letzte 2 Minuten",
+    "sampled": "nur ein Teil der Anfragen gezählt",
+    "calm": "Kein Alarm",
+    "wait": "Alarmzustand: — (warte auf 2 Minuten Daten)",
+    "offline": "Keine Verbindung",
+    "rule": "Plötzliche Anstiege und Häufungen von Serverfehlern in den letzten 2 Minuten"
+  }
+}

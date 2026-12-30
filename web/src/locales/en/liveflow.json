@@ -1,0 +1,158 @@
+{
+  "title": "Incoming requests",
+  "period": "Period",
+  "min": "{n} min",
+  "last_min": {
+    "one": "Last minute ({n})",
+    "other": "Last {n} minutes"
+  },
+  "back": "Back to now",
+  "per_s": "{v} per second",
+  "about": "about {v}",
+  "n_req": {
+    "one": "{v} request",
+    "other": "{v} requests"
+  },
+  "s5": "Server errors (5xx)",
+  "why": "Why blocked",
+  "no_block": "Nothing was blocked in this period.",
+  "no_answer": "The server has not answered for this period.",
+  "no_data": "Counting started at {v}; nothing is known before that.",
+  "partial": "Counting started at {v}; this period is incomplete",
+  "gone": "No counts for this period",
+  "fig": {
+    "n": "Arrived",
+    "pass": "Reached the site",
+    "held": "Held at verification",
+    "out": "Blocked"
+  },
+  "fig_tip": {
+    "n": "All requests that arrived. Click to show all of them in the log.",
+    "pass": "Requests that reached the site. Click to show only these in the log.",
+    "held": "Requests that were shown the verification page. Click to show only these in the log.",
+    "out": "Requests stopped by a rule or by the rate limit. Click to show only these in the log."
+  },
+  "chg": {
+    "same": "same as before",
+    "new": "none in the period before",
+    "times": "▲ {v} times the period before",
+    "tip": "In the equally long period just before: {v}",
+    "none": "No comparison: the counts do not reach back to the period before."
+  },
+  "ver": {
+    "h": "Verification",
+    "tip": "The verification page tests whether a visitor uses a real browser. The first two lines count requests, not people.",
+    "shown": "Page shown to {v} requests",
+    "passed": "{v} requests from visitors who passed",
+    "people": "{v} addresses: {ok} passed, {none} no answer",
+    "people_tip": "Addresses that saw the page in this period. No answer: 1 minute has passed without a verified request from the same address.",
+    "wait": "{v} addresses saw the page within the last minute and are not counted as unanswered yet.",
+    "nobody": "No address saw the page",
+    "unknown": "No answer: —",
+    "why_fixed": "Worked out only for periods that run up to now.",
+    "why_sampled": "Because of heavy traffic only part of the requests reached the browser; the addresses cannot be counted fully.",
+    "why_short": "This screen has not been open since the start of the chosen period."
+  },
+  "st": {
+    "h": "Answers given",
+    "tip": "2xx success, 3xx redirect, 4xx request errors such as not found, 403 not allowed, 5xx server error",
+    "pick": "Show only {v} answers in the log"
+  },
+  "ips": {
+    "h": "Different addresses (IP)",
+    "tip": "An estimate by the server; it can be off by about 3 percent.",
+    "blocked": "blocked: {v}",
+    "fresh": "new: {v}",
+    "fresh_tip": "Addresses seen in this period for the first time in 24 hours"
+  },
+  "data": {
+    "h": "Data sent",
+    "tip": "Total size of the answers sent to visitors"
+  },
+  "lat": {
+    "h": "Response time",
+    "tip": "Only requests that reached the site are measured. Half are faster than the first value, 95 of 100 faster than the second.",
+    "p50": "half: {v}",
+    "p95": "95 of 100: {v}",
+    "mean": "average: {v}"
+  },
+  "peak": {
+    "h": "Busiest second",
+    "tip": "The single second with the most requests in this period",
+    "v": "{v} requests"
+  },
+  "chart": {
+    "aria": "Requests over time: passed, held and blocked",
+    "keys": "Chart of requests over time. Move with the left and right arrows, mark a range with Shift, choose it with Enter, cancel with Esc.",
+    "hint": "Drag to choose a range; double click or Esc undoes it.",
+    "none": "no data",
+    "say": "{at}: arrived {n}, passed {pass}, held {held}, blocked {out}, server errors {e5}"
+  },
+  "mark": {
+    "rise": "Sudden rise",
+    "e5": "Burst of server errors",
+    "rule": "New rule",
+    "rise_now": "Highest, per second",
+    "rise_before": "Minute before, per second",
+    "rise_rule": "Rule: requests in 10 seconds are at least {x} times the 10-second average of the minute before, and at least {m} more.",
+    "e5_rule": "Rule: at least {m} server errors in 10 seconds, and at least {p} percent of the requests that reached the site.",
+    "more": "and {v} more rules",
+    "pick": "Click to choose these seconds.",
+    "pick_rule": "Click to choose the 30 seconds before and after the rule."
+  },
+  "side": {
+    "h": "Compare the periods side by side",
+    "note": "All numbers are requests per second. ▲: at least twice the average of the longest period.",
+    "up": "At least twice the average of the longest period",
+    "short": "The counts do not reach back this far."
+  },
+  "base": {
+    "v_normal": "Normal.",
+    "v_up": "A little busier than usual.",
+    "v_high": "Much busier than usual.",
+    "v_down": "A little quieter than usual.",
+    "v_low": "Far fewer requests than usual.",
+    "v_few": "Too few requests to compare.",
+    "v_none": "No earlier data to compare with.",
+    "now": "Requests in the last 15 full minutes: {v};",
+    "day": "against the same time yesterday {how}",
+    "week": "against the same time last week {how}",
+    "no_day": "no data for yesterday",
+    "no_week": "no data for last week",
+    "same": "the same",
+    "zero": "new (there were none then)",
+    "more": "{p} more",
+    "less": "{p} fewer",
+    "times": "{v} times as many",
+    "s5": "Server errors: {v} (yesterday {d}, last week {w}).",
+    "unknown": "Is this normal? — The comparison could not be loaded.",
+    "tip": "Normal: no more than a quarter away from yesterday or last week. Much busier: at least twice both."
+  },
+  "srv": {
+    "cpu": "CPU",
+    "mem": "Memory",
+    "conn": "HAProxy connections",
+    "high": "(high)",
+    "tip": "The state of the server now; refreshed every 10 seconds.",
+    "unknown": "The server state could not be loaded."
+  },
+  "heat": {
+    "h": "Sites: last 2 minutes",
+    "aria": "Requests of the busiest sites in the last 2 minutes; the totals are in the list on the left",
+    "note": "The 12 sites with the most requests. A stronger colour means more requests.",
+    "sampled": "Because of heavy traffic only part of the requests were counted; the real numbers are higher.",
+    "since": "Counted since {v}.",
+    "scale": "each column is 2 seconds",
+    "pick": "Show only requests to {v} in the log"
+  },
+  "tv": {
+    "open": "Wall display",
+    "open_tip": "Full screen with large numbers; Esc leaves it",
+    "sites": "Busiest sites, last 2 minutes",
+    "sampled": "only part of the requests counted",
+    "calm": "No alarm",
+    "wait": "Alarm state: — (waiting for 2 minutes of data)",
+    "offline": "Not connected",
+    "rule": "Sudden rises and bursts of server errors in the last 2 minutes"
+  }
+}

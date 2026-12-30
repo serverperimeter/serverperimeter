@@ -1,0 +1,129 @@
+{
+  "addresses": { "one": "{count} address", "other": "{count} addresses" },
+  "unit": {
+    "s": "s",
+    "min": "min",
+    "h": "h",
+    "d": "d",
+    "days": { "one": "{n} day", "other": "{n} days" }
+  },
+  "time": {
+    "ago": "{v} ago",
+    "permanent": "permanent",
+    "expired": "expired"
+  },
+  "duration": {
+    "idle7d": "Drop after 7 days without requests",
+    "idle1d": "After 1 day without requests",
+    "idle30d": "After 30 days without requests",
+    "10m": "10 minutes",
+    "15m": "15 minutes",
+    "1h": "1 hour",
+    "24h": "24 hours",
+    "7d": "7 days, fixed",
+    "perm": "permanent"
+  },
+  "act": {
+    "ban": "IP/network ban",
+    "abuse": "AbuseIPDB",
+    "feed": "threat feed",
+    "trap": "honeypot",
+    "lock": "ALL DENY",
+    "rdns": "rDNS",
+    "ua": "UA rule",
+    "uatp": "UA tarpit",
+    "bot": "bot block",
+    "fp": "fingerprint",
+    "asn": "ASN",
+    "cc": "country",
+    "url": "URL",
+    "rl": "rate limit",
+    "gfake": "fake Google",
+    "chal": "challenge",
+    "chal-ok": "challenge passed"
+  },
+  "kind": { "ip": "IP", "net": "Network", "asn": "ASN", "cc": "Country", "fp": "Fingerprint", "url": "URL" },
+  "action": { "deny": "Block", "challenge": "Challenge" },
+  "api": { "unreachable": "Cannot reach the server", "session_ended": "Session ended" },
+  "bot": {
+    "verified_tip": "Verified (reverse DNS)",
+    "fake_tip": "Fake: reverse DNS verification failed",
+    "pending_tip": "Not verified yet"
+  },
+  "n": {
+    "requests": { "one": "{v} request", "other": "{v} requests" },
+    "blocked": "{v} blocked",
+    "prefixes": { "one": "{v} prefix", "other": "{v} prefixes" },
+    "ipv4": { "one": "{v} IPv4 address", "other": "{v} IPv4 addresses" },
+    "ips": { "one": "{v} IP", "other": "{v} IPs" }
+  },
+  "rule": {
+    "title": {
+      "ip": "IP rule",
+      "net": "Network rule",
+      "asn": "ASN rule",
+      "cc": "Country rule",
+      "fp": "Fingerprint rule",
+      "url": "URL rule",
+      "any": "Rule"
+    },
+    "single_ip": "Single IP",
+    "block_of": "Block of {ip} · {size}",
+    "net_applied": "the network address {net} is used, not {addr}",
+    "wide_warn": "This range is very wide; it may include real visitors.",
+    "do_ban": "Ban",
+    "do_challenge": "Challenge",
+    "protected_asn": "{asn} is a protected ASN; rules cannot be added.",
+    "action": "Action",
+    "deny": "Block (403)",
+    "no_fp_challenge": "Challenge is not available for fingerprints",
+    "duration": "Duration",
+    "all_hosts": "All hosts",
+    "note": "Note",
+    "optional": "optional",
+    "push_cf": "Also send to CF",
+    "add_failed": "Could not add the rule",
+    "banned": "Banned: {v}",
+    "challenge_added": "Challenge added: {v}",
+    "added": "Rule added: {v}"
+  },
+  "unban": {
+    "ask": "Remove this rule?",
+    "failed": "Could not remove the rule",
+    "done": "Rule removed: {v}"
+  },
+  "asn": {
+    "failed": "Could not load ASN details: {e}",
+    "protected_note": "protected ASN: rules cannot be applied",
+    "protected": "protected",
+    "search_history": "Search history",
+    "no_requests": "No requests in the last 60 min",
+    "no_ips": "No requests from this ASN in the last 60 min",
+    "no_prefixes": "No prefixes found",
+    "prefixes_shown": "… showing the first {n} of {total}",
+    "statuses": "Status codes, last 60 min",
+    "countries": "Countries",
+    "hosts": "Hosts",
+    "ips": "IPs from this ASN",
+    "last60": "last 60 min · {v}",
+    "blocks": "IP blocks covered by this ASN",
+    "col_country": "Country",
+    "col_requests": "Requests",
+    "banned": "banned",
+    "ban": "ban",
+    "ban_v": "Ban {v}",
+    "ipinfo_tip": "Open on ipinfo.io (new window, no referrer sent)",
+    "unban": "{v} is banned · Unban",
+    "unban_tip": "{v} is banned now; click to unban",
+    "unchallenge": "{v} challenge is on · Remove",
+    "unchallenge_tip": "Challenge is on for {v}; click to remove"
+  },
+  "ws": {
+    "on": "Live connection is open",
+    "off": "No live connection; retrying"
+  },
+  "pulse": {
+    "blocked": "{v} blocked",
+    "none": "no requests"
+  }
+}

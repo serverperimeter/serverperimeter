@@ -1,0 +1,16 @@
+#!/bin/bash
+# Test equipment: shows the output of a unit started by the systemctl stand-in (-u UNIT, -n LINES).
+U= N=1000
+while [ $# -gt 0 ]; do
+    case $1 in
+        -u|--unit|-xeu|-eu) U=$2; shift ;;
+        --unit=*) U=${1#*=} ;;
+        -n|--lines) N=$2; shift ;;
+        -n*) N=${1#-n} ;;
+        -k|--dmesg) exit 0 ;;
+    esac
+    shift
+done
+[ -n "$U" ] || exit 0
+[[ $U == *.* ]] || U=$U.service
+exec tail -n "$N" "/var/log/gw-units/$U.log"

@@ -1,0 +1,11 @@
+#!/bin/bash
+# run <inode of the host's root> command...: the only way into an instance (see instance_exec in lib.sh).
+if [ ! -f /.gw-test-root ] || [ ! -e /gw/ready ] || [ "$(stat -c %i /)" = "${1:?}" ] || [ $# -lt 2 ]; then
+    echo "not inside a test root; nothing was run" >&3
+    exit 97
+fi
+shift
+cd /
+exec 2>&3 3>&-
+unset LD_PRELOAD             # belongs to the host's libraries, not to this root
+exec "$@"

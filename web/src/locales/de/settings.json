@@ -1,0 +1,96 @@
+{
+  "save": "Speichern",
+  "saveFailed": "Speichern fehlgeschlagen",
+  "notSet": "nicht festgelegt",
+  "sec": {
+    "nav": "Einstellungsbereiche",
+    "general": "Allgemein",
+    "access": "Panelzugriff",
+    "alerts": "Warnungen",
+    "integrations": "Integrationen",
+    "failed": "Dieser Bereich konnte nicht geladen werden: {err}"
+  },
+  "access": {
+    "title": "Panelzugriff",
+    "label": "Zugelassene IP / CIDR (eine pro Zeile; eine leere Liste bedeutet keine Einschränkung)",
+    "save": "Liste speichern",
+    "hint": "Ihre eigene IP muss auf der Liste stehen; 127.0.0.1 ist immer zugelassen",
+    "count": {
+      "one": "{count} Eintrag",
+      "other": "{count} Einträge"
+    },
+    "unrestricted": "keine Einschränkung",
+    "invalid": "Ungültig: {list}",
+    "invalidLines": "Die Erlaubnisliste enthält ungültige Zeilen",
+    "confirmTitle": "Erlaubnisliste speichern?",
+    "confirmBody": {
+      "one": "{count} Eintrag. IPs, die nicht auf der Liste stehen, können das Panel nicht öffnen.",
+      "other": "{count} Einträge. IPs, die nicht auf der Liste stehen, können das Panel nicht öffnen."
+    },
+    "confirmEmpty": "Die Liste ist leer: Das Panel kann von jeder IP aus geöffnet werden.",
+    "saved": "Erlaubnisliste gespeichert"
+  },
+  "alerts": {
+    "title": "Warnungen (Telegram)",
+    "enabled": "Warnungen eingeschaltet",
+    "token": "Bot-Token",
+    "tokenPlaceholder": "zum Ändern eingeben",
+    "tokenSavedPlaceholder": "gespeichert · zum Ändern eingeben",
+    "tokenClear": "gespeichertes Token löschen",
+    "tokenSaved": "Token gespeichert",
+    "tokenMissing": "kein Token",
+    "chatId": "Chat-ID",
+    "users": "Zugelassene Benutzer",
+    "usersInvalid": "Zugelassene Benutzer dürfen nur als numerische IDs angegeben werden",
+    "rps": "Schwellenwert Anfragen/s",
+    "err5": "Schwellenwert 5xx in %",
+    "singleIp": "Anfragen/min einer einzelnen IP",
+    "anomaly": "Anomaliefaktor",
+    "test": "Testnachricht senden",
+    "saved": "Warneinstellungen gespeichert",
+    "sendFailed": "Senden fehlgeschlagen",
+    "testSent": "Testnachricht gesendet",
+    "testFailed": "Test fehlgeschlagen: {err}"
+  },
+  "abuse": {
+    "title": "AbuseIPDB",
+    "key": "API-Schlüssel",
+    "keyPlaceholder": "neuer Schlüssel",
+    "delete": "Schlüssel löschen",
+    "hint": "Missbrauchswert und Anzahl der Meldungen erscheinen in den IP-Details.",
+    "active": {
+      "one": "{count} aktiver Schlüssel",
+      "other": "{count} aktive Schlüssel"
+    },
+    "inactive": "{count} fehlerhaft/ausgeschaltet",
+    "poolNote": "{total} insgesamt · ein hier eingegebener Schlüssel wird dem Pool hinzugefügt (nichts wird überschrieben) · die Löschen-Schaltfläche entfernt den primären Schlüssel · Details: Tab AbuseIPDB",
+    "empty": "Schlüssel ist leer",
+    "saved": "AbuseIPDB-Schlüssel gespeichert",
+    "confirmDelete": "AbuseIPDB-Schlüssel löschen?",
+    "confirmOk": "Löschen",
+    "deleted": "AbuseIPDB-Schlüssel gelöscht"
+  },
+  "gsc": {
+    "title": "Search-Console-Schlüssel",
+    "help": "Die Search-Console-Übersicht und die URL-Prüfung im Tab Googlebot verwenden diese Google-Dienstkontodateien. Gespeichert wird nur der Dateipfad; der Schlüssel selbst bleibt in der Datei auf dem Server.",
+    "empty": "Es ist kein Schlüssel eingerichtet. Search-Console-Daten werden nicht angezeigt.",
+    "path": "Dateipfad",
+    "path_hint": "Vollständiger Pfad auf dem Server. Die E-Mail-Adresse des Dienstkontos muss in der Search Console als Nutzer der Website eingetragen sein.",
+    "state": "Status",
+    "ok": "Datei ist lesbar",
+    "bad": "Datei ist nicht verwendbar",
+    "world": "Jeder Benutzer auf dem Server kann diese Datei lesen. Setzen Sie die Rechte auf 600.",
+    "sites": {
+      "one": "sieht {count} Website",
+      "other": "sieht {count} Websites"
+    },
+    "unchecked": "Der Google-Zugriff wurde noch nicht geprüft",
+    "google_err": "Google-Zugriff fehlgeschlagen: {err}",
+    "check": "Google-Zugriff prüfen",
+    "checked": "Google-Zugriff geprüft",
+    "added": "Schlüssel hinzugefügt",
+    "removed": "Schlüssel von der Liste entfernt",
+    "ask": "Diesen Schlüssel von der Liste entfernen?",
+    "ask_body": "Die Datei wird nicht gelöscht. Für Websites, die nur dieser Schlüssel sieht, werden keine Search-Console-Daten mehr angezeigt."
+  }
+}

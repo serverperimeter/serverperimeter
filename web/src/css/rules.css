@@ -1,0 +1,14 @@
+/* Aktif kurallar: değer sütunu (tam IP / ağ) hiç kısalmaz; sığmazsa tablo yatay kayar */
+.tab .tablewrap.k-bans-wrap { overflow-x: auto; }
+.tab #k-bans { table-layout: auto; min-width: 100%; }
+.tab #k-bans td.k-val { min-width: 190px; overflow: visible; text-overflow: clip; }
+.tab #k-bans td.k-host { max-width: 170px; }
+.tab #k-bans td.w-note { max-width: 170px; }
+.tab #k-bans .k-more td { padding: 10px 12px; }
+
+/* Araç çubuğundaki kapalı yardım: açılınca kendi satırına iner */
+.ph > details.help { font-size: var(--t-sm); color: var(--fg2); }
+.ph > details.help > summary { cursor: pointer; white-space: nowrap; }
+.ph > details.help > summary:hover { color: var(--fg); }
+.ph > details.help[open] { flex: 1 0 100%; }
+.ph > details.help > div { padding: 6px 0 2px; line-height: 1.7; }

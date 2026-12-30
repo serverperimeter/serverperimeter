@@ -1,0 +1,19 @@
+{
+  "title": "Günlük özet",
+  "on": "açık",
+  "off": "kapalı",
+  "enable": "Her gün dünün özetini gönder",
+  "hour": "Gönderim saati",
+  "hour_hint": "Panel saat dilimine göre ({tz}).",
+  "telegram": "Telegram'a gönder (uyarılarla aynı sohbet)",
+  "webhook": "Webhook'a gönder (digest olayı)",
+  "email": "E-posta adresi",
+  "email_hint": "Sunucunun kendi posta sunucusu (127.0.0.1:25) üzerinden gider. Boş bırakırsanız e-posta gönderilmez.",
+  "send_now": "Şimdi gönder",
+  "saved": "Günlük özet ayarı kaydedildi",
+  "sent": "Özet gönderildi",
+  "last": "Son gönderim: {when} ({result})",
+  "preview": "Önizleme",
+  "preview_hint": "Dünün gerçek verisiyle oluşturulur; gönderilecek mesaj budur.",
+  "no_data": "Dün için trafik verisi yok."
+}

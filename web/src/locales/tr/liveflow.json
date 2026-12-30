@@ -1,0 +1,158 @@
+{
+  "title": "Gelen istekler",
+  "period": "Süre",
+  "min": "{n} dk",
+  "last_min": {
+    "one": "Son {n} dakika",
+    "other": "Son {n} dakika"
+  },
+  "back": "Şimdiye dön",
+  "per_s": "saniyede {v}",
+  "about": "yaklaşık {v}",
+  "n_req": {
+    "one": "{v} istek",
+    "other": "{v} istek"
+  },
+  "s5": "Sunucu hatası (5xx)",
+  "why": "Engelleme sebepleri",
+  "no_block": "Bu sürede engellenen istek yok.",
+  "no_answer": "Sunucudan bu süre için yanıt gelmedi.",
+  "no_data": "Sayaçlar {v} saatinde başladı; öncesi bilinmiyor.",
+  "partial": "Sayım {v} saatinde başladı; bu süre tam değil",
+  "gone": "Bu süre için sayaç yok",
+  "fig": {
+    "n": "Gelen",
+    "pass": "Siteye geçen",
+    "held": "Doğrulamada kalan",
+    "out": "Engellenen"
+  },
+  "fig_tip": {
+    "n": "Gelen bütün istekler. Tıklayınca kayıtta hepsi gösterilir.",
+    "pass": "Siteye ulaşan istekler. Tıklayınca kayıtta yalnız bunlar kalır.",
+    "held": "Doğrulama sayfası gösterilen istekler. Tıklayınca kayıtta yalnız bunlar kalır.",
+    "out": "Bir kurala ya da hız sınırına takılan istekler. Tıklayınca kayıtta yalnız bunlar kalır."
+  },
+  "chg": {
+    "same": "öncekiyle aynı",
+    "new": "önceki sürede hiç yoktu",
+    "times": "▲ önceki sürenin {v} katı",
+    "tip": "Hemen önceki eşit sürede: {v}",
+    "none": "Kıyas yok: sayaçlar önceki süreye kadar uzanmıyor."
+  },
+  "ver": {
+    "h": "Doğrulama",
+    "tip": "Doğrulama sayfası ziyaretçinin gerçek bir tarayıcı kullandığını sınar. İlk iki satır istek sayısıdır, kişi sayısı değildir.",
+    "shown": "{v} isteğe sayfa gösterildi",
+    "passed": "{v} istek daha önce geçenlerden",
+    "people": "{v} adres: {ok} geçti, {none} yanıtsız",
+    "people_tip": "Bu sürede sayfayı gören adresler. Yanıtsız: 1 dakika geçti, aynı adresten doğrulanmış istek gelmedi.",
+    "wait": "{v} adres sayfayı son 1 dakikada gördü, henüz yanıtsız sayılmadı.",
+    "nobody": "Sayfayı gören adres yok",
+    "unknown": "Yanıtsız kalan: —",
+    "why_fixed": "Yalnız şu ana kadar uzanan sürelerde hesaplanır.",
+    "why_sampled": "Yoğunluk nedeniyle tarayıcıya isteklerin yalnız bir bölümü geldi; adresler tam sayılamaz.",
+    "why_short": "Bu ekran seçilen sürenin başından beri açık değil."
+  },
+  "st": {
+    "h": "Verilen yanıtlar",
+    "tip": "2xx başarılı, 3xx yönlendirme, 4xx bulunamadı gibi istek hataları, 403 izin verilmedi, 5xx sunucu hatası",
+    "pick": "Kayıtta yalnız {v} yanıtlarını göster"
+  },
+  "ips": {
+    "h": "Farklı adresler (IP)",
+    "tip": "Sunucunun tahmini; yüzde 3 kadar sapabilir.",
+    "blocked": "engellenen: {v}",
+    "fresh": "yeni: {v}",
+    "fresh_tip": "Son 24 saatte ilk kez bu sürede görülen adresler"
+  },
+  "data": {
+    "h": "Gönderilen veri",
+    "tip": "Ziyaretçilere giden yanıtların toplam boyutu"
+  },
+  "lat": {
+    "h": "Yanıt süresi",
+    "tip": "Yalnız siteye geçen istekler ölçülür. Yarısı ilk değerden, 100 isteğin 95'i ikinci değerden hızlıdır.",
+    "p50": "yarısı: {v}",
+    "p95": "100'de 95'i: {v}",
+    "mean": "ortalama: {v}"
+  },
+  "peak": {
+    "h": "En yoğun saniye",
+    "tip": "Bu sürede en çok isteğin geldiği tek saniye",
+    "v": "{v} istek"
+  },
+  "chart": {
+    "aria": "Zamana göre geçen, doğrulamada kalan ve engellenen istekler",
+    "keys": "Zamana göre istek grafiği. Sol ve sağ okla gezin, Shift ile aralık işaretleyin, Enter ile seçin, Esc ile vazgeçin.",
+    "hint": "Aralık seçmek için sürükleyin; çift tıklama ya da Esc geri alır.",
+    "none": "veri yok",
+    "say": "{at}: gelen {n}, geçen {pass}, doğrulamada kalan {held}, engellenen {out}, sunucu hatası {e5}"
+  },
+  "mark": {
+    "rise": "Ani yükseliş",
+    "e5": "Art arda sunucu hatası",
+    "rule": "Yeni kural",
+    "rise_now": "En yüksek, saniyede",
+    "rise_before": "Önceki 1 dakika, saniyede",
+    "rise_rule": "İşaret kuralı: 10 saniyede gelen istek, önceki 1 dakikanın 10 saniyelik ortalamasının en az {x} katı ve en az {m} fazlası.",
+    "e5_rule": "İşaret kuralı: 10 saniyede en az {m} sunucu hatası ve siteye geçen isteklerin en az yüzde {p} kadarı.",
+    "more": "ve {v} kural daha",
+    "pick": "Tıklayınca bu saniyeler seçilir.",
+    "pick_rule": "Tıklayınca kuralın 30 saniye öncesi ve sonrası seçilir."
+  },
+  "side": {
+    "h": "Süreleri yan yana karşılaştır",
+    "note": "Bütün sayılar saniyedeki istektir. ▲: en uzun sürenin ortalamasının en az 2 katı.",
+    "up": "En uzun sürenin ortalamasının en az 2 katı",
+    "short": "Sayaçlar bu kadar geriye uzanmıyor."
+  },
+  "base": {
+    "v_normal": "Olağan.",
+    "v_up": "Olağandan biraz yoğun.",
+    "v_high": "Olağandan çok yoğun.",
+    "v_down": "Olağandan biraz sakin.",
+    "v_low": "Olağandan çok az istek geliyor.",
+    "v_few": "Kıyaslamak için çok az istek var.",
+    "v_none": "Kıyaslanacak eski veri yok.",
+    "now": "Son 15 tam dakikada {v} istek:",
+    "day": "dün aynı saate göre {how}",
+    "week": "geçen hafta aynı saate göre {how}",
+    "no_day": "dün için veri yok",
+    "no_week": "geçen hafta için veri yok",
+    "same": "aynı",
+    "zero": "yeni (o zaman hiç istek yoktu)",
+    "more": "{p} daha çok",
+    "less": "{p} daha az",
+    "times": "{v} katı",
+    "s5": "Sunucu hatası: {v} (dün {d}, geçen hafta {w}).",
+    "unknown": "Olağan mı? — Karşılaştırma verisi alınamadı.",
+    "tip": "Olağan: dün ya da geçen haftadan en çok dörtte bir sapma. Çok yoğun: ikisinin de en az 2 katı."
+  },
+  "srv": {
+    "cpu": "İşlemci",
+    "mem": "Bellek",
+    "conn": "HAProxy bağlantısı",
+    "high": "(yüksek)",
+    "tip": "Sunucunun şu anki durumu; 10 saniyede bir yenilenir.",
+    "unknown": "Sunucu durumu alınamadı."
+  },
+  "heat": {
+    "h": "Siteler: son 2 dakika",
+    "aria": "En yoğun sitelerin son 2 dakikadaki istekleri; toplamlar soldaki listede",
+    "note": "En çok istek alan 12 site. Koyu renk daha çok istek demektir.",
+    "sampled": "Yoğunluk nedeniyle isteklerin yalnız bir bölümü sayıldı; gerçek sayılar daha yüksek.",
+    "since": "Sayım {v} saatinden beri.",
+    "scale": "her sütun 2 saniye",
+    "pick": "Kayıtta yalnız {v} isteklerini göster"
+  },
+  "tv": {
+    "open": "Duvar ekranı",
+    "open_tip": "Büyük sayılarla tam ekran; Esc ile çıkılır",
+    "sites": "En yoğun siteler, son 2 dakika",
+    "sampled": "isteklerin bir bölümü sayıldı",
+    "calm": "Alarm yok",
+    "wait": "Alarm durumu: — (2 dakikalık veri bekleniyor)",
+    "offline": "Bağlantı yok",
+    "rule": "Son 2 dakikadaki ani yükseliş ve art arda sunucu hataları"
+  }
+}

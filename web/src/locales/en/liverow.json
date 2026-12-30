@@ -1,0 +1,346 @@
+{
+  "copy": "Copy",
+  "copied": "Text copied",
+  "col": {
+    "ref": "Referer",
+    "ref_tip": "The site the request came from (Referer)",
+    "ref_note": "(only the site name is recorded)",
+    "ref_none": "not sent by the browser",
+    "ref_help": "text in the name of the referring site; -ref:- only where one was sent",
+    "score": "Score",
+    "score_tip": "Suspicion score (0–100) from behaviour in the chosen period. — : not on the suspects list in this period"
+  },
+  "samp": {
+    "line": "Sampled: {x}/s arriving, {y}/s shown",
+    "why": "Traffic is very heavy, so only part of it is listed to spare the server. The counters above are complete. Some requests and flood marks may be missing from the list."
+  },
+  "why": {
+    "chal": "Held: the visitor was shown the verification page and the request did not reach the site.",
+    "chal_ok": "Let through: the visitor had already passed the verification page.",
+    "chal_other": "No matching IP, network, country or URL rule was found; it may come from a bot or User-Agent setting, or have been removed since.",
+    "rule": "Rule: {v}",
+    "by": "added by {v}",
+    "ends": "ends: {v}",
+    "note": "note: {v}",
+    "rule_gone": "The rule is no longer on the list: it may have expired or been removed.",
+    "rules_loading": "Loading the rules…",
+    "abuse_score": "Blocked: AbuseIPDB reports an abuse score of {v}/100 for this address.",
+    "act_other": "Blocked ({v}).",
+    "no_request": "The connection closed before a valid request arrived.",
+    "pass_5xx": "Let through; the error ({st}) came from the site or the server, not from a rule.",
+    "pass_403": "Let through; the 403 answer came from the site itself, not from a rule.",
+    "pass_bot_allowed": "Let through: verified {bot}, allowed on the Bots screen. No rule applies to it.",
+    "pass_wl": "Let through: the address is on the allow list. No rule applies to it.",
+    "pass_verified": "Let through: this really is {bot}, its address was verified.",
+    "pass": "Let through: no rule matched.",
+    "now_allowed": "The address is on the allow list now; new requests get through.",
+    "is_verified": "This is a verified {bot}.",
+    "is_fake": "It claims to be {bot} but its address is not in that network: fake.",
+    "score": "AbuseIPDB score {v}/100.",
+    "banned_later": "The address is banned now; the ban came after this request or did not apply to it.",
+    "act": {
+      "ban": "Blocked: the address or its network is on the ban list.",
+      "asn": "Blocked: its internet provider (ASN) is banned.",
+      "cc": "Blocked: the country it comes from is banned.",
+      "fp": "Blocked: its browser fingerprint is banned.",
+      "url": "Blocked: the requested address matches a URL rule.",
+      "abuse": "Blocked: the address is on the AbuseIPDB blocklist.",
+      "feed": "Blocked: the address is on a threat list (such as Spamhaus or FireHOL).",
+      "trap": "Blocked: it asked for a trap address set up for attackers.",
+      "lock": "Blocked: the global mode is locked, only allowed addresses get through.",
+      "rdns": "Blocked: there is a block rule for the network name (rDNS) of the address.",
+      "ua": "Blocked: the User-Agent text matches a rule.",
+      "uatp": "Slowed down and blocked: the User-Agent text matches a rule.",
+      "bot": "Blocked: this bot is blocked by a setting on the Bots screen.",
+      "gfake": "Blocked: it claims to be Google but the address does not belong to Google.",
+      "rl": "Blocked: it sent too many requests in a short time (rate limit)."
+    }
+  },
+  "quick": {
+    "d10m": "10 min",
+    "d1h": "1 h",
+    "d24h": "1 day",
+    "label": "Ban now:",
+    "group": "Ban {ip} now",
+    "note": "live log, quick ban",
+    "done": "banned ({v})",
+    "count": {
+      "one": "{v} request stopped since this rule",
+      "other": "{v} requests stopped since this rule"
+    },
+    "count_min": {
+      "one": "at least {v} request stopped since this rule (stream is sampled)",
+      "other": "at least {v} requests stopped since this rule (stream is sampled)"
+    },
+    "undo": "Undo",
+    "already": "There was already a rule for {ip}; undo is not offered.",
+    "protected": "Protected address: rules cannot be applied.",
+    "exempt": "This address is on the allow list or is an allowed bot: a ban would have no effect. Remove the permission first.",
+    "bot_ask": "{ip} is a verified crawler. Ban it anyway?",
+    "bot_warn": "This address really belongs to {bot}. If you ban it, your sites may drop out of its search results.",
+    "bot_ok": "Ban anyway"
+  },
+  "bulk": {
+    "bots_skipped": {
+      "one": "{v} verified crawler is among the chosen; it will be skipped.",
+      "other": "{v} verified crawlers are among the chosen; they will be skipped."
+    },
+    "bots_hit": {
+      "one": "Careful: {v} verified crawler will be affected too. Your sites may drop out of search results.",
+      "other": "Careful: {v} verified crawlers will be affected too. Your sites may drop out of search results."
+    }
+  },
+  "sim": {
+    "menu": "Preview a rule…",
+    "title": "What would this rule stop?",
+    "body": "Counts what would have happened if the rule had applied to the last 60 minutes. Nothing is changed.",
+    "target": "Target of the rule",
+    "running": "Measuring…",
+    "failed": "Could not measure: {err}",
+    "go": "Add a rule…",
+    "would_stop": {
+      "one": "It would have stopped {v} more request in the last 60 minutes.",
+      "other": "It would have stopped {v} more requests in the last 60 minutes."
+    },
+    "would_hold": {
+      "one": "It would have asked {v} more request for verification in the last 60 minutes.",
+      "other": "It would have asked {v} more requests for verification in the last 60 minutes."
+    },
+    "already": {
+      "one": "{v} request was already stopped by other rules.",
+      "other": "{v} requests were already stopped by other rules."
+    },
+    "allowed": {
+      "one": "{v} request came from the allow list and would not be touched.",
+      "other": "{v} requests came from the allow list and would not be touched."
+    },
+    "bots": {
+      "one": "Careful: {v} request came from verified crawlers.",
+      "other": "Careful: {v} requests came from verified crawlers."
+    },
+    "no_bots": "No verified crawler would be affected.",
+    "bulk": "Measure the effect",
+    "bulk_tip": "last 60 minutes, first {n} addresses",
+    "step": "Measuring: {i} / {n}",
+    "part": "Only the first {n} addresses were measured (of {total})."
+  },
+  "emg": {
+    "button": "Emergency…",
+    "tip": "Put one site behind the verification page for 15 minutes",
+    "title": "Emergency: site verification",
+    "site": "Site",
+    "pick": "Choose a site",
+    "what": "Everyone who comes to this site first sees a short verification page. The browser does the check by itself and then the site opens; visitors do not have to type anything. Simple attack programs cannot get past it.",
+    "exempt": "Not held: addresses on the allow list, verified Google crawlers, and verified bots you have allowed on the Bots screen.",
+    "risk": "These cannot get past the page: other crawlers you have not allowed, browsers without JavaScript, payment callbacks, mobile apps and other programs that connect to the site. Use it only during an attack.",
+    "end": "It ends by itself after 15 minutes; you can stop it earlier. A name starting with www is a separate site.",
+    "start": "Turn on for 15 minutes",
+    "on": "verification page is on",
+    "left": "{v} left",
+    "no_end": "until you stop it",
+    "stop": "Stop",
+    "stopped": "{host}: verification page turned off",
+    "note": "emergency verification",
+    "all_on": "Verification is already on for every site seen.",
+    "no_site": "No requests to any site have been seen yet."
+  },
+  "keys": {
+    "title": "Keyboard shortcuts",
+    "space": "Space",
+    "region": "Live log. Select a row with the arrow keys, press ? for the shortcuts.",
+    "move": "Select a row",
+    "page": "Move 10 rows",
+    "open": "Details of the selected row",
+    "ban": "Ban dialog for the selected IP",
+    "allow": "Add the selected IP to the allow list (asks first)",
+    "pause": "Pause or resume the stream",
+    "search": "Go to the search box",
+    "clear": "Drop the selection, back to the stream",
+    "help": "This list",
+    "no_row": "Select a row with the arrow keys first.",
+    "held": "row selected, list is waiting (Esc: continue)"
+  },
+  "view": {
+    "label": "View",
+    "all": "All",
+    "all_tip": "Your own columns and filters",
+    "attack": "Attack",
+    "attack_tip": "Only blocked, held, fake bot or suspicious requests",
+    "error": "Errors",
+    "error_tip": "Requests that reached the site and ended with an error",
+    "bot": "Bots",
+    "bot_tip": "Requests that say they are a bot",
+    "perf": "Performance",
+    "perf_tip": "Requests that reached the site, slowest first",
+    "no_query": "The condition of the Attack view cannot be written as a query; only the query and filters were added to the watch rule."
+  },
+  "fold": {
+    "label": "Fold files",
+    "tip": "Fold successful image, style, script and font requests into one count on the page row of the same IP",
+    "row": {
+      "one": "{v} file",
+      "other": "{v} files"
+    },
+    "row_tip": {
+      "one": "{v} more image, style, script or font ({size})",
+      "other": "{v} more images, styles, scripts or fonts ({size})"
+    },
+    "info": {
+      "one": "{v} file folded",
+      "other": "{v} files folded"
+    }
+  },
+  "card": {
+    "country": "Country",
+    "network": "Network",
+    "score": "Suspicion score",
+    "note": "Note",
+    "no_score": "not calculated for this period",
+    "recent": {
+      "one": "{v} request in the browser’s memory",
+      "other": "{v} requests in the browser’s memory"
+    }
+  },
+  "side": {
+    "title": "Second log",
+    "open": "Open a second log…",
+    "menu_ip": "Follow this IP beside the log",
+    "menu_host": "Follow this site beside the log",
+    "label": "IP or site to follow",
+    "ph": "IP or site",
+    "follow": "Follow",
+    "beside": "follow beside",
+    "close": "Close the second log",
+    "pick": "Enter an IP or a site. This list ignores the filters.",
+    "info": {
+      "one": "{v} request · last {last} · newest {shown} rows, newest first",
+      "other": "{v} requests · last {last} · newest {shown} rows, newest first"
+    },
+    "empty": "No requests in memory; new ones will appear here.",
+    "none_yet": "{v}: no requests seen yet"
+  },
+  "pin": {
+    "title": "Pinned IPs",
+    "on": "Pin to the top",
+    "off": "Unpin",
+    "max": "At most {n} IPs can be pinned.",
+    "info": {
+      "one": "{v} request · last {last}",
+      "other": "{v} requests · last {last}"
+    }
+  },
+  "mark": {
+    "menu": "Record and replay",
+    "title": "Recordings",
+    "period": "Chosen period",
+    "name": "Name of the recording",
+    "unnamed": "Unnamed recording",
+    "start": "Start recording",
+    "stop": "Stop",
+    "started": "Recording started",
+    "stopped": "Recording stopped: {name}",
+    "deleted": "Recording deleted",
+    "running": "Recording · {v}",
+    "running_tip": "{name}: click to stop",
+    "running_ro": "{name}: recording",
+    "note": "A recording is only a time span. The requests are read from the server’s log files and can be replayed only until those files are deleted.",
+    "none": "No recordings yet.",
+    "now": "running",
+    "play": "Play",
+    "gone": "The log files are gone; it cannot be replayed.",
+    "cut": "the log of the first part is gone",
+    "failed": "Recordings are not available: {err}",
+    "empty": "No requests in this span: {v}",
+    "del_ask": "Delete this recording?",
+    "del_body": "Only the marked span is deleted; the server logs stay."
+  },
+  "more": {
+    "label": "More",
+    "filters": "Filters",
+    "filters_n": "Filters ({n})",
+    "top": "Overview and tables",
+    "top_tip": "Show or hide the charts and tables above the log; hidden ones ask the server nothing",
+    "comfy": "Taller rows"
+  },
+  "tv": {
+    "title": "Big screen view",
+    "close": "Close the big screen view"
+  },
+  "inc": {
+    "menu": "Incident summary…",
+    "title": "Incident summary",
+    "note": "Prepared for the filter on screen and the period chosen above. Read it before sending and correct it if needed.",
+    "from_log": "Complete from the server log",
+    "from_log_tip": "at most 5,000 requests; those lines have no bot verification",
+    "reading": "Reading the log…",
+    "log_done": "The text was rebuilt from the server log.",
+    "log_failed": "Could not read the log: {err}",
+    "head": "INCIDENT SUMMARY",
+    "time": "Time",
+    "filter": "Filter",
+    "no_filter": "none",
+    "empty": "No request matches this period and filter.",
+    "based": "Based on",
+    "based_mem": {
+      "one": "{v} request in the browser’s memory ({a} – {b})",
+      "other": "{v} requests in the browser’s memory ({a} – {b})"
+    },
+    "based_log": {
+      "one": "{v} request in the server log ({a} – {b})",
+      "other": "{v} requests in the server log ({a} – {b})"
+    },
+    "partial": "The whole period is not covered; the numbers are minimums.",
+    "what": "What happened",
+    "reached": "Reached the site",
+    "held": "Held at the verification page",
+    "stopped": "Blocked",
+    "errors": "Server errors (5xx)",
+    "sent": "Data sent",
+    "acts": "Stopped by",
+    "signs": "Suspicious signs",
+    "sources": "Sources",
+    "countries": "Countries",
+    "networks": "Networks (ASN)",
+    "targets": "Targets",
+    "sites": "Sites",
+    "pages": "Pages",
+    "measures": "Measures taken",
+    "no_measures": "No rule added in this period is still active. (Removed or expired rules are not shown here.)",
+    "m_deny": "block",
+    "m_chal": "ask for verification",
+    "more_rules": {
+      "one": "and {v} more rule",
+      "other": "and {v} more rules"
+    }
+  },
+  "mail": {
+    "menu": "Draft a complaint to the provider…",
+    "title": "Complaint draft: {ip}",
+    "note": "The text is in English because most providers handle complaints in English. The panel does not send it; copy it and send it by e-mail yourself.",
+    "check": "Check it before sending: do the lines really show abuse, do the addresses contain customer data (e-mail, tokens), are the blanks filled in?",
+    "looking": "Looking up the provider’s complaint address…",
+    "found": "Complaint address from the registry: {v}",
+    "not_found": "The registry has no complaint address; it was left blank, look on the provider’s website.",
+    "failed": "Could not get the complaint address ({err}); it was left blank.",
+    "blank": "[please fill in]",
+    "to": "To",
+    "subject": "Subject",
+    "subject_v": "Abuse report: unwanted requests from {ip}",
+    "hello": "Hello,",
+    "intro": "We are receiving unwanted requests to our web server from {ip}{net}, an address in your network.",
+    "seen": "We recorded at least {n} requests between {a} and {b} (UTC).",
+    "signs": "Observed: {v}.",
+    "describe": "What happened: [please describe]",
+    "lines": "Log excerpt (time in UTC, source address, request, status, user agent):",
+    "no_lines": "[no log lines were found; please add evidence]",
+    "ask": "Please look into this and stop the activity. We can provide further log data on request.",
+    "bye": "Regards,",
+    "sus": {
+      "scan": "requests for files that attackers look for",
+      "injection": "attempts to inject code or queries",
+      "empty_ua": "requests without a user agent",
+      "tool": "automated tools",
+      "other": "suspicious requests"
+    }
+  }
+}

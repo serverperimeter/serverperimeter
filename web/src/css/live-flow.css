@@ -1,0 +1,99 @@
+/* Canlı ekranın üstü: akış sayıları, grafik, ısı şeridi, duvar ekranı (lf-) */
+.lf-pass { background: var(--acc); } .lf-held { background: var(--chal); } .lf-out { background: var(--deny); } .lf-e5 { background: var(--e5); }
+.lf .hint { margin: 6px 12px 8px; }
+.lf .chip button { color: var(--acc-t); text-decoration: underline; font: inherit; font-size: var(--t-xs); }
+.lf-base { margin: 0; padding: 6px 12px; border-bottom: 1px solid var(--line); font-size: var(--t-sm); color: var(--fg2); }
+.lf-base b { color: var(--fg); }
+.lf-base[data-v="high"] b, .lf-base[data-v="low"] b { color: var(--chal-t); }
+.lf-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lf-fig { font: inherit; text-align: left; color: var(--fg); background: none; border: 0; border-left: 1px solid var(--line); padding: 8px 12px; cursor: pointer; display: grid; gap: 1px; min-width: 0; }
+.lf-fig:first-child { border-left: 0; }
+/* geniş ekranda sayılar solda ikişerli, grafik sağda: log aşağı itilmez */
+@media (min-width: 1100px) {
+  .lf-top { display: grid; grid-template-columns: minmax(380px, 1fr) minmax(0, 2fr); }
+  .lf-top .lf-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lf-top .lf-fig { padding: 6px 12px; align-content: center; }
+  .lf-top .lf-fig:nth-child(3) { border-left: 0; }
+  .lf-top .lf-fig:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .lf-g { border-left: 1px solid var(--line); min-width: 0; }
+}
+.lf-fig:hover { background: var(--bg3); }
+.lf-fig:focus-visible, .lf-c .lv-tb:focus-visible { outline-offset: -2px; }
+.lf-fig .k { color: var(--fg2); font-size: var(--t-sm); }
+.lf-fig b { font-size: var(--t-2xl); line-height: 1.15; font-weight: 600; }
+.lf-fig .s { color: var(--mut); font-size: var(--t-xs); }
+.lf-top { border-bottom: 1px solid var(--line); }
+.lf-bar { display: flex; height: 8px; margin: 8px 12px 6px; background: var(--bg3); border-radius: var(--rs); overflow: hidden; }
+.lf-bar i { flex: none; height: 100%; }
+.lf-why { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 0 12px 8px; min-height: 30px; }
+.lf-row { display: grid; grid-template-columns: 1.3fr 1.9fr repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); font-size: var(--t-sm); }
+.lf-c { padding: 6px 12px 8px; border-left: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+.lf-c:first-child { border-left: 0; }
+.lf-c h4 { margin: 0 0 2px; font-size: var(--t-xs); font-weight: 500; color: var(--mut); }
+.lf-c > b { font-size: var(--t-lg); font-weight: 600; }
+.lf-sts { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); margin-left: -3px; }
+.lf-sts .stc { font-size: var(--t-xs); }
+
+/* grafik */
+.lf-chart { padding: 6px 4px 0; }
+.lf-cw { position: relative; height: 150px; cursor: crosshair; touch-action: pan-y; user-select: none; }
+.lf-cw.passive { cursor: default; height: 100%; }
+.lf-cw canvas { position: absolute; left: 0; top: 0; display: block; }
+.lf-cur, .lf-sel { position: absolute; top: 22px; bottom: 25px; pointer-events: none; }
+.lf-cur { background: color-mix(in srgb, var(--fg) 14%, transparent); }
+.lf-sel { background: var(--acc-w); border: solid var(--acc); border-width: 0 1px; }
+.lf-mk { position: absolute; top: 1px; transform: translateX(-50%); min-width: 20px; height: 20px; padding: 0 3px; font: 600 var(--t-xs)/18px var(--sans); text-align: center; border: 1px solid var(--line2); border-radius: 3px; background: var(--bg2); color: var(--fg2); cursor: pointer; }
+.lf-mk:hover, .lf-mk:focus-visible { z-index: 1; background: var(--bg4); }
+.lf-mk.rise { color: var(--chal-t); border-color: var(--chal); }
+.lf-mk.e5 { color: var(--e5-t); border-color: var(--e5); }
+.lf-mk.rule { color: var(--acc-t); }
+.lf-lg { padding: 2px 12px 6px; }
+
+/* açılır bölümler */
+.lf-d { border-top: 1px solid var(--line); }
+.lf-d summary { padding: 6px 12px; cursor: pointer; font-size: var(--t-sm); color: var(--fg2); }
+.lf-d summary:hover { color: var(--fg); }
+.lf-d summary:focus-visible { outline-offset: -2px; }
+.lf-d tbody th { color: var(--fg2); }
+.lf-d td.lf-up { font-weight: 600; color: var(--chal-t); }
+.lf-heat { display: grid; grid-template-columns: minmax(110px, 220px) minmax(0, 1fr); gap: 8px; padding: 0 12px; }
+.lf-hl button { display: block; width: 100%; height: 20px; font-size: var(--t-xs); line-height: 20px; }
+.lf-hc canvas { display: block; }
+.lf-hx { display: flex; justify-content: space-between; gap: 12px; padding: 2px 12px 8px; margin-left: min(228px, 36%); }
+
+/* duvar ekranı */
+.lf-tv { height: 100%; min-height: 0; display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) minmax(240px, 24vw); gap: 2vh 2vw; padding: 2vh 2vw; background: var(--bg); color: var(--fg); overflow: auto; }
+.lf-tvh { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-right: 56px; min-height: 44px; font-size: clamp(16px, 1.6vw, 30px); color: var(--fg2); }
+.lf-tvh span:last-child { margin-left: auto; color: var(--fg); }
+.lf-al { padding: 2px 14px; border-radius: var(--r); background: var(--bg3); color: var(--fg2); }
+.lf-al.ok { background: var(--ok-w); color: var(--ok-t); }
+.lf-al.bad { background: var(--deny-w); color: var(--deny-t); }
+.lf-tvf { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2vw; }
+.lf-tvf > div { display: grid; border-top: 4px solid var(--line2); padding-top: 1vh; min-width: 0; }
+.lf-tvf .pass { border-color: var(--acc); } .lf-tvf .held { border-color: var(--chal); } .lf-tvf .out { border-color: var(--deny); }
+.lf-tvf .k { font-size: clamp(15px, 1.5vw, 28px); color: var(--fg2); }
+.lf-tvf b { font-size: clamp(30px, 5.4vw, 120px); line-height: 1.1; font-weight: 600; white-space: nowrap; }
+.lf-tvf .s { font-size: clamp(14px, 1.4vw, 26px); color: var(--mut); }
+.lf-tvc { min-height: 200px; min-width: 0; }
+.lf-tvc .lf-mk { font-size: 16px; height: 21px; }
+.lf-tvs { min-width: 0; }
+.lf-tvs h4 { margin: 0 0 1vh; font-size: clamp(14px, 1.3vw, 24px); font-weight: 500; color: var(--mut); }
+.lf-tvs ol { margin: 0; padding: 0; list-style: none; font-size: clamp(16px, 1.6vw, 30px); }
+.lf-tvs li { display: flex; gap: 12px; padding: .6vh 0; border-bottom: 1px solid var(--line); }
+.lf-tvs li span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 1280px) {
+  .lf-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lf-c:nth-child(4) { border-left: 0; }
+  .lf-c:nth-child(n+4) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 900px) {
+  .lf-srv { white-space: normal; }
+  .lf-tv { grid-template: auto auto minmax(200px, 1fr) auto / minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .lf-figs, .lf-row, .lf-tvf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lf-fig:nth-child(odd), .lf-c:nth-child(odd) { border-left: 0; }
+  .lf-c:nth-child(4) { border-left: 1px solid var(--line); }
+  .lf-fig:nth-child(n+3), .lf-c:nth-child(n+3) { border-top: 1px solid var(--line); }
+}

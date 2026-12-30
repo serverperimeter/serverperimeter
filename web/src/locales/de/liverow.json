@@ -1,0 +1,346 @@
+{
+  "copy": "Kopieren",
+  "copied": "Text kopiert",
+  "col": {
+    "ref": "Herkunft",
+    "ref_tip": "Website, von der die Anfrage kam (Referer)",
+    "ref_note": "(nur der Name der Website wird aufgezeichnet)",
+    "ref_none": "vom Browser nicht mitgeteilt",
+    "ref_help": "Text im Namen der Herkunftswebsite; -ref:- nur, wenn eine mitgeteilt wurde",
+    "score": "Wert",
+    "score_tip": "Verdachtswert (0–100) aus dem Verhalten im gewählten Zeitraum. — : in diesem Zeitraum nicht auf der Verdachtsliste"
+  },
+  "samp": {
+    "line": "Stichprobe: {x}/s eingehend, {y}/s angezeigt",
+    "why": "Der Verkehr ist sehr dicht; um den Server zu schonen, wird nur ein Teil aufgelistet. Die Zähler oben sind vollständig. In der Liste können Anfragen und Flood-Markierungen fehlen."
+  },
+  "why": {
+    "chal": "Angehalten: Dem Besucher wurde die Prüfseite angezeigt, die Anfrage erreichte die Website nicht.",
+    "chal_ok": "Durchgelassen: Der Besucher hatte die Prüfseite bereits bestanden.",
+    "chal_other": "Keine passende IP-, Netzwerk-, Länder- oder URL-Regel gefunden; sie kann aus einer Bot- oder User-Agent-Einstellung stammen oder inzwischen entfernt worden sein.",
+    "rule": "Regel: {v}",
+    "by": "hinzugefügt von {v}",
+    "ends": "Ende: {v}",
+    "note": "Notiz: {v}",
+    "rule_gone": "Die Regel steht nicht mehr auf der Liste: Sie ist möglicherweise abgelaufen oder wurde entfernt.",
+    "rules_loading": "Regeln werden geladen…",
+    "abuse_score": "Gesperrt: AbuseIPDB meldet für diese Adresse einen Missbrauchswert von {v}/100.",
+    "act_other": "Gesperrt ({v}).",
+    "no_request": "Die Verbindung wurde geschlossen, bevor eine gültige Anfrage eintraf.",
+    "pass_5xx": "Durchgelassen; der Fehler ({st}) kam von der Website oder dem Server, nicht von einer Regel.",
+    "pass_403": "Durchgelassen; die Antwort 403 kam von der Website selbst, nicht von einer Regel.",
+    "pass_bot_allowed": "Durchgelassen: verifizierter {bot}, auf der Seite „Bots“ zugelassen. Für ihn gilt keine Regel.",
+    "pass_wl": "Durchgelassen: Die Adresse steht auf der Erlaubnisliste. Für sie gilt keine Regel.",
+    "pass_verified": "Durchgelassen: Das ist wirklich {bot}, die Adresse wurde verifiziert.",
+    "pass": "Durchgelassen: Keine Regel traf zu.",
+    "now_allowed": "Die Adresse steht jetzt auf der Erlaubnisliste; neue Anfragen kommen durch.",
+    "is_verified": "Dies ist ein verifizierter {bot}.",
+    "is_fake": "Gibt sich als {bot} aus, aber die Adresse gehört nicht zu dessen Netzwerk: gefälscht.",
+    "score": "AbuseIPDB-Wert {v}/100.",
+    "banned_later": "Die Adresse ist jetzt gesperrt; die Sperre kam nach dieser Anfrage oder galt nicht für sie.",
+    "act": {
+      "ban": "Gesperrt: Die Adresse oder ihr Netzwerk steht auf der Sperrliste.",
+      "asn": "Gesperrt: Der Netzbetreiber (ASN) ist gesperrt.",
+      "cc": "Gesperrt: Das Herkunftsland ist gesperrt.",
+      "fp": "Gesperrt: Der Browser-Fingerabdruck ist gesperrt.",
+      "url": "Gesperrt: Die angeforderte Adresse entspricht einer URL-Regel.",
+      "abuse": "Gesperrt: Die Adresse steht auf der Sperrliste von AbuseIPDB.",
+      "feed": "Gesperrt: Die Adresse steht auf einer Bedrohungsliste (etwa Spamhaus oder FireHOL).",
+      "trap": "Gesperrt: Es wurde eine für Angreifer eingerichtete Fallen-Adresse angefordert.",
+      "lock": "Gesperrt: Der globale Modus ist gesperrt, nur zugelassene Adressen kommen durch.",
+      "rdns": "Gesperrt: Für den Netzwerknamen (rDNS) der Adresse gibt es eine Sperrregel.",
+      "ua": "Gesperrt: Der User-Agent-Text entspricht einer Regel.",
+      "uatp": "Verlangsamt und gesperrt: Der User-Agent-Text entspricht einer Regel.",
+      "bot": "Gesperrt: Dieser Bot ist durch eine Einstellung auf der Seite „Bots“ gesperrt.",
+      "gfake": "Gesperrt: Gibt sich als Google aus, aber die Adresse gehört nicht zu Google.",
+      "rl": "Gesperrt: Zu viele Anfragen in kurzer Zeit (Ratenbegrenzung)."
+    }
+  },
+  "quick": {
+    "d10m": "10 min",
+    "d1h": "1 h",
+    "d24h": "1 Tag",
+    "label": "Sofort sperren:",
+    "group": "{ip} sofort sperren",
+    "note": "Live-Protokoll, Schnellsperre",
+    "done": "gesperrt ({v})",
+    "count": {
+      "one": "{v} Anfrage seit dieser Regel gestoppt",
+      "other": "{v} Anfragen seit dieser Regel gestoppt"
+    },
+    "count_min": {
+      "one": "mindestens {v} Anfrage seit dieser Regel gestoppt (Stichprobe)",
+      "other": "mindestens {v} Anfragen seit dieser Regel gestoppt (Stichprobe)"
+    },
+    "undo": "Rückgängig",
+    "already": "Für {ip} gab es bereits eine Regel; Rückgängig wird nicht angeboten.",
+    "protected": "Geschützte Adresse: Regeln können nicht angewendet werden.",
+    "exempt": "Diese Adresse steht auf der Erlaubnisliste oder ist ein zugelassener Bot: Eine Sperre hätte keine Wirkung. Heben Sie zuerst die Erlaubnis auf.",
+    "bot_ask": "{ip} ist ein verifizierter Crawler. Trotzdem sperren?",
+    "bot_warn": "Diese Adresse gehört wirklich zu {bot}. Wenn Sie sie sperren, können Ihre Websites aus dessen Suchergebnissen verschwinden.",
+    "bot_ok": "Trotzdem sperren"
+  },
+  "bulk": {
+    "bots_skipped": {
+      "one": "Unter den Ausgewählten ist {v} verifizierter Crawler; er wird übersprungen.",
+      "other": "Unter den Ausgewählten sind {v} verifizierte Crawler; sie werden übersprungen."
+    },
+    "bots_hit": {
+      "one": "Achtung: Auch {v} verifizierter Crawler ist betroffen. Ihre Websites können aus Suchergebnissen verschwinden.",
+      "other": "Achtung: Auch {v} verifizierte Crawler sind betroffen. Ihre Websites können aus Suchergebnissen verschwinden."
+    }
+  },
+  "sim": {
+    "menu": "Regel vorab prüfen…",
+    "title": "Was würde diese Regel stoppen?",
+    "body": "Zählt, was passiert wäre, wenn die Regel für die letzten 60 Minuten gegolten hätte. Es wird nichts geändert.",
+    "target": "Ziel der Regel",
+    "running": "Wird gemessen…",
+    "failed": "Messung fehlgeschlagen: {err}",
+    "go": "Regel hinzufügen…",
+    "would_stop": {
+      "one": "Sie hätte in den letzten 60 Minuten {v} weitere Anfrage gestoppt.",
+      "other": "Sie hätte in den letzten 60 Minuten {v} weitere Anfragen gestoppt."
+    },
+    "would_hold": {
+      "one": "Sie hätte in den letzten 60 Minuten für {v} weitere Anfrage eine Prüfung verlangt.",
+      "other": "Sie hätte in den letzten 60 Minuten für {v} weitere Anfragen eine Prüfung verlangt."
+    },
+    "already": {
+      "one": "{v} Anfrage wurde bereits von anderen Regeln gestoppt.",
+      "other": "{v} Anfragen wurden bereits von anderen Regeln gestoppt."
+    },
+    "allowed": {
+      "one": "{v} Anfrage kam von der Erlaubnisliste und bliebe unberührt.",
+      "other": "{v} Anfragen kamen von der Erlaubnisliste und blieben unberührt."
+    },
+    "bots": {
+      "one": "Achtung: {v} Anfrage kam von verifizierten Crawlern.",
+      "other": "Achtung: {v} Anfragen kamen von verifizierten Crawlern."
+    },
+    "no_bots": "Kein verifizierter Crawler wäre betroffen.",
+    "bulk": "Wirkung messen",
+    "bulk_tip": "letzte 60 Minuten, erste {n} Adressen",
+    "step": "Wird gemessen: {i} / {n}",
+    "part": "Nur die ersten {n} Adressen wurden gemessen (von {total})."
+  },
+  "emg": {
+    "button": "Notfall…",
+    "tip": "Eine Website 15 Minuten lang hinter die Prüfseite stellen",
+    "title": "Notfall: Prüfung für eine Website",
+    "site": "Website",
+    "pick": "Website auswählen",
+    "what": "Jeder Besucher dieser Website sieht zuerst eine kurze Prüfseite. Der Browser erledigt die Prüfung selbst, danach öffnet sich die Website; Besucher müssen nichts eingeben. Einfache Angriffsprogramme kommen nicht daran vorbei.",
+    "exempt": "Nicht angehalten werden: Adressen auf der Erlaubnisliste, verifizierte Google-Crawler und verifizierte Bots, die Sie auf der Seite „Bots“ zugelassen haben.",
+    "risk": "Nicht vorbei kommen: andere, nicht zugelassene Crawler, Browser ohne JavaScript, Zahlungsbenachrichtigungen, mobile Apps und andere Programme, die auf die Website zugreifen. Nur während eines Angriffs einschalten.",
+    "end": "Endet nach 15 Minuten von selbst; Sie können früher stoppen. Ein Name mit www am Anfang ist eine eigene Website.",
+    "start": "Für 15 Minuten einschalten",
+    "on": "Prüfseite ist aktiv",
+    "left": "noch {v}",
+    "no_end": "bis Sie sie beenden",
+    "stop": "Beenden",
+    "stopped": "{host}: Prüfseite ausgeschaltet",
+    "note": "Notfallprüfung",
+    "all_on": "Die Prüfung ist bereits für alle gesehenen Websites aktiv.",
+    "no_site": "Es wurden noch keine Anfragen an eine Website gesehen."
+  },
+  "keys": {
+    "title": "Tastenkürzel",
+    "space": "Leertaste",
+    "region": "Live-Protokoll. Zeile mit den Pfeiltasten wählen, ? zeigt die Tastenkürzel.",
+    "move": "Zeile auswählen",
+    "page": "10 Zeilen weiter",
+    "open": "Details der gewählten Zeile",
+    "ban": "Sperrdialog für die gewählte IP",
+    "allow": "Gewählte IP zur Erlaubnisliste hinzufügen (mit Rückfrage)",
+    "pause": "Strom anhalten oder fortsetzen",
+    "search": "Zum Suchfeld",
+    "clear": "Auswahl aufheben, zurück zum Strom",
+    "help": "Diese Liste",
+    "no_row": "Wählen Sie zuerst mit den Pfeiltasten eine Zeile.",
+    "held": "Zeile gewählt, Liste wartet (Esc: weiter)"
+  },
+  "view": {
+    "label": "Ansicht",
+    "all": "Alle",
+    "all_tip": "Ihre eigenen Spalten und Filter",
+    "attack": "Angriff",
+    "attack_tip": "Nur gesperrte, angehaltene, gefälschte oder verdächtige Anfragen",
+    "error": "Fehler",
+    "error_tip": "Anfragen, die die Website erreichten und mit einem Fehler endeten",
+    "bot": "Bots",
+    "bot_tip": "Anfragen, die sich als Bot ausgeben",
+    "perf": "Leistung",
+    "perf_tip": "Anfragen, die die Website erreichten, langsamste zuerst",
+    "no_query": "Die Bedingung der Ansicht „Angriff“ lässt sich nicht als Abfrage schreiben; nur Abfrage und Filter wurden in die Beobachtungsregel übernommen."
+  },
+  "fold": {
+    "label": "Dateien einklappen",
+    "tip": "Erfolgreiche Anfragen für Bilder, Stile, Skripte und Schriften als eine Zahl in der Seitenzeile derselben IP zusammenfassen",
+    "row": {
+      "one": "{v} Datei",
+      "other": "{v} Dateien"
+    },
+    "row_tip": {
+      "one": "{v} weiteres Bild, Stil, Skript oder Schrift ({size})",
+      "other": "{v} weitere Bilder, Stile, Skripte oder Schriften ({size})"
+    },
+    "info": {
+      "one": "{v} Datei eingeklappt",
+      "other": "{v} Dateien eingeklappt"
+    }
+  },
+  "card": {
+    "country": "Land",
+    "network": "Netzwerk",
+    "score": "Verdachtswert",
+    "note": "Notiz",
+    "no_score": "für diesen Zeitraum nicht berechnet",
+    "recent": {
+      "one": "{v} Anfrage im Speicher des Browsers",
+      "other": "{v} Anfragen im Speicher des Browsers"
+    }
+  },
+  "side": {
+    "title": "Zweites Protokoll",
+    "open": "Zweites Protokoll öffnen…",
+    "menu_ip": "Diese IP daneben verfolgen",
+    "menu_host": "Diese Website daneben verfolgen",
+    "label": "Zu verfolgende IP oder Website",
+    "ph": "IP oder Website",
+    "follow": "Verfolgen",
+    "beside": "daneben verfolgen",
+    "close": "Zweites Protokoll schließen",
+    "pick": "Geben Sie eine IP oder Website ein. Diese Liste ignoriert die Filter.",
+    "info": {
+      "one": "{v} Anfrage · zuletzt {last} · neueste {shown} Zeilen, neueste zuerst",
+      "other": "{v} Anfragen · zuletzt {last} · neueste {shown} Zeilen, neueste zuerst"
+    },
+    "empty": "Keine Anfragen im Speicher; neue erscheinen hier.",
+    "none_yet": "{v}: noch keine Anfragen gesehen"
+  },
+  "pin": {
+    "title": "Angeheftete IPs",
+    "on": "Oben anheften",
+    "off": "Lösen",
+    "max": "Höchstens {n} IPs können angeheftet werden.",
+    "info": {
+      "one": "{v} Anfrage · zuletzt {last}",
+      "other": "{v} Anfragen · zuletzt {last}"
+    }
+  },
+  "mark": {
+    "menu": "Aufzeichnen und wiedergeben",
+    "title": "Aufzeichnungen",
+    "period": "Gewählter Zeitraum",
+    "name": "Name der Aufzeichnung",
+    "unnamed": "Unbenannte Aufzeichnung",
+    "start": "Aufzeichnung starten",
+    "stop": "Beenden",
+    "started": "Aufzeichnung gestartet",
+    "stopped": "Aufzeichnung beendet: {name}",
+    "deleted": "Aufzeichnung gelöscht",
+    "running": "Aufzeichnung läuft · {v}",
+    "running_tip": "{name}: zum Beenden klicken",
+    "running_ro": "{name}: Aufzeichnung läuft",
+    "note": "Eine Aufzeichnung ist nur ein Zeitraum. Die Anfragen werden aus den Protokolldateien des Servers gelesen und lassen sich nur wiedergeben, solange es diese Dateien gibt.",
+    "none": "Noch keine Aufzeichnungen.",
+    "now": "läuft",
+    "play": "Abspielen",
+    "gone": "Die Protokolldateien sind gelöscht; keine Wiedergabe möglich.",
+    "cut": "Protokoll des Anfangs ist gelöscht",
+    "failed": "Aufzeichnungen nicht verfügbar: {err}",
+    "empty": "Keine Anfragen in diesem Zeitraum: {v}",
+    "del_ask": "Diese Aufzeichnung löschen?",
+    "del_body": "Nur der markierte Zeitraum wird gelöscht; die Serverprotokolle bleiben."
+  },
+  "more": {
+    "label": "Mehr",
+    "filters": "Filter",
+    "filters_n": "Filter ({n})",
+    "top": "Übersicht und Tabellen",
+    "top_tip": "Diagramme und Tabellen über dem Protokoll ein- oder ausblenden; ausgeblendet fragen sie den Server nicht ab",
+    "comfy": "Höhere Zeilen"
+  },
+  "tv": {
+    "title": "Großbildansicht",
+    "close": "Großbildansicht schließen"
+  },
+  "inc": {
+    "menu": "Vorfallbericht…",
+    "title": "Vorfallbericht",
+    "note": "Erstellt für den Filter auf dem Bildschirm und den oben gewählten Zeitraum. Vor dem Senden lesen und bei Bedarf korrigieren.",
+    "from_log": "Aus dem Serverprotokoll ergänzen",
+    "from_log_tip": "höchstens 5.000 Anfragen; diese Zeilen enthalten keine Bot-Verifizierung",
+    "reading": "Protokoll wird gelesen…",
+    "log_done": "Der Text wurde aus dem Serverprotokoll neu erstellt.",
+    "log_failed": "Protokoll konnte nicht gelesen werden: {err}",
+    "head": "VORFALLBERICHT",
+    "time": "Zeitraum",
+    "filter": "Filter",
+    "no_filter": "keiner",
+    "empty": "Keine Anfrage entspricht diesem Zeitraum und Filter.",
+    "based": "Grundlage",
+    "based_mem": {
+      "one": "{v} Anfrage im Speicher des Browsers ({a} – {b})",
+      "other": "{v} Anfragen im Speicher des Browsers ({a} – {b})"
+    },
+    "based_log": {
+      "one": "{v} Anfrage im Serverprotokoll ({a} – {b})",
+      "other": "{v} Anfragen im Serverprotokoll ({a} – {b})"
+    },
+    "partial": "Der Zeitraum ist nicht vollständig erfasst; die Zahlen sind Mindestwerte.",
+    "what": "Was geschah",
+    "reached": "Zur Website gelangt",
+    "held": "Auf der Prüfseite angehalten",
+    "stopped": "Gesperrt",
+    "errors": "Serverfehler (5xx)",
+    "sent": "Gesendete Daten",
+    "acts": "Gestoppt durch",
+    "signs": "Verdächtige Merkmale",
+    "sources": "Herkunft",
+    "countries": "Länder",
+    "networks": "Netzwerke (ASN)",
+    "targets": "Ziele",
+    "sites": "Websites",
+    "pages": "Seiten",
+    "measures": "Ergriffene Maßnahmen",
+    "no_measures": "Keine in diesem Zeitraum hinzugefügte Regel ist noch aktiv. (Entfernte oder abgelaufene Regeln werden hier nicht angezeigt.)",
+    "m_deny": "sperren",
+    "m_chal": "Prüfung verlangen",
+    "more_rules": {
+      "one": "und {v} weitere Regel",
+      "other": "und {v} weitere Regeln"
+    }
+  },
+  "mail": {
+    "menu": "Beschwerde an den Anbieter entwerfen…",
+    "title": "Beschwerdeentwurf: {ip}",
+    "note": "Der Text ist auf Englisch, weil die meisten Anbieter Beschwerden auf Englisch bearbeiten. Das Panel sendet ihn nicht; kopieren Sie ihn und senden Sie ihn selbst per E-Mail.",
+    "check": "Vor dem Senden prüfen: Zeigen die Zeilen wirklich Missbrauch, enthalten die Adressen Kundendaten (E-Mail, Token), sind die Lücken ausgefüllt?",
+    "looking": "Beschwerdeadresse des Anbieters wird gesucht…",
+    "found": "Beschwerdeadresse aus dem Register: {v}",
+    "not_found": "Im Register steht keine Beschwerdeadresse; die Stelle blieb leer, sehen Sie auf der Website des Anbieters nach.",
+    "failed": "Beschwerdeadresse konnte nicht abgerufen werden ({err}); die Stelle blieb leer.",
+    "blank": "[please fill in]",
+    "to": "To",
+    "subject": "Subject",
+    "subject_v": "Abuse report: unwanted requests from {ip}",
+    "hello": "Hello,",
+    "intro": "We are receiving unwanted requests to our web server from {ip}{net}, an address in your network.",
+    "seen": "We recorded at least {n} requests between {a} and {b} (UTC).",
+    "signs": "Observed: {v}.",
+    "describe": "What happened: [please describe]",
+    "lines": "Log excerpt (time in UTC, source address, request, status, user agent):",
+    "no_lines": "[no log lines were found; please add evidence]",
+    "ask": "Please look into this and stop the activity. We can provide further log data on request.",
+    "bye": "Regards,",
+    "sus": {
+      "scan": "requests for files that attackers look for",
+      "injection": "attempts to inject code or queries",
+      "empty_ua": "requests without a user agent",
+      "tool": "automated tools",
+      "other": "suspicious requests"
+    }
+  }
+}

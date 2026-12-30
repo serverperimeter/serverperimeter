@@ -1,0 +1,87 @@
+/* Basit mod ekranları, karar sihirbazı, giriş ve kurulum sayfaları, ayarlar eklentileri. */
+
+/* ---------- basit mod ---------- */
+.s-verdict { display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: var(--bg2); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: var(--r); }
+.s-verdict.warn { border-left-color: var(--chal); }
+.s-verdict.bad { border-left-color: var(--deny); }
+.s-verdict .lamp { width: 14px; height: 14px; }
+.s-verdict h2 { margin: 0; font-size: var(--t-2xl); font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
+.s-verdict p { margin: 4px 0 0; color: var(--fg2); }
+.s-figs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.s-fig { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; min-width: 0; }
+.s-fig .k { color: var(--mut); font-size: var(--t-sm); }
+.s-fig .v { font-size: var(--t-2xl); font-weight: 650; letter-spacing: -.01em; line-height: 1.2; white-space: nowrap; }
+.s-fig .s { color: var(--mut); font-size: var(--t-xs); }
+.s-fig.deny .v { color: var(--deny); } .s-fig.chal .v { color: var(--chal); } .s-fig.e5 .v { color: var(--e5); }
+.s-bar { display: flex; height: 28px; border-radius: var(--rs); overflow: hidden; background: var(--bg3); gap: 2px; }
+.s-bar i { min-width: 3px; }
+.s-bar i.ok, .s-leg i.ok { background: var(--ok); } .s-bar i.chal, .s-leg i.chal { background: var(--chal); } .s-bar i.deny, .s-leg i.deny { background: var(--deny); }
+.s-leg { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; color: var(--fg2); }
+.s-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.s-list { list-style: none; margin: 0; padding: 0; }
+.s-list li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 14px; border-top: 1px solid var(--line); border-left: 3px solid transparent; }
+.s-list li:first-child { border-top: 0; }
+.s-list li.warn { border-left-color: var(--chal); } .s-list li.bad { border-left-color: var(--deny); }
+.s-list li > :first-child { min-width: 0; }
+.s-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.s-ask .in { width: min(320px, 100%); padding: 6px 10px; }
+.s-sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.s-sites > .empty, .hcards > .empty { grid-column: 1 / -1; }
+.no-sites p { max-width: 62ch; margin: 0 auto 10px; }
+.s-site { background: var(--bg2); border: 1px solid var(--line); border-left: 3px solid var(--ok); border-radius: var(--r); padding: 12px 14px; min-width: 0; }
+.s-site.bad { border-left-color: var(--deny); }
+.s-site .h { display: flex; align-items: center; gap: 8px; }
+.s-site .h b { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-site dl, .s-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 10px 0 0; }
+.s-site dt, .s-facts dt { color: var(--mut); } .s-site dd, .s-facts dd { margin: 0; }
+.s-site ul { margin: 8px 0 0; padding-left: 18px; color: var(--deny-t); }
+abbr.term { text-decoration: underline dotted var(--dim); text-underline-offset: 3px; cursor: help; }
+body[data-mode="simple"] #tab-ayarlar .settings + .settings { margin-top: 12px; }
+
+/* ---------- karar sihirbazı ---------- */
+.dlg.decide-dlg { width: min(620px, 100%); }
+.s-signs { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.s-signs li { padding: 4px 10px; border-left: 3px solid var(--chal); background: var(--bg3); border-radius: 0 var(--rs) var(--rs) 0; }
+.s-signs li.bad { border-left-color: var(--deny); } .s-signs li.good { border-left-color: var(--ok); }
+.s-rec { margin-top: 14px; padding: 10px 12px; border: 1px solid var(--line2); border-radius: var(--r); }
+.btn.rec { box-shadow: 0 0 0 2px var(--acc-r); }
+
+/* ---------- ayarlar ---------- */
+#a-product { margin-bottom: 0; }
+.plug { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.plug:first-child { border-top: 0; padding-top: 0; }
+.plug input { margin-top: 3px; accent-color: var(--acc); }
+.okline { margin: 10px 0; padding: 8px 10px; border-radius: var(--rs); background: var(--ok-w); color: var(--ok-t); }
+.btn.sm { font-size: var(--t-sm); padding: 3px 9px; }
+details.help { position: relative; }
+details.help > summary { cursor: pointer; color: var(--fg2); }
+
+/* ---------- giriş ve kurulum ---------- */
+body.auth { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.auth-card { width: min(360px, 100%); display: grid; gap: 4px; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 26px 26px 22px; }
+.auth-card h1 { margin: 0; font-size: var(--t-xl); font-weight: 700; letter-spacing: -.01em; }
+.auth-card p { margin: 0 0 8px; }
+.auth-card label { margin-top: 10px; color: var(--fg2); font-size: var(--t-sm); }
+.auth-card .in { padding: 8px 10px; font-size: var(--t-md); width: 100%; }
+.auth-card .btn { margin-top: 16px; justify-content: center; padding: 9px; font-size: var(--t-md); }
+.setup { width: min(860px, 100%); }
+.setup-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; }
+.setup-card h1 { margin: 0 0 14px; font-size: var(--t-xl); font-weight: 700; }
+.setup-card section { margin-top: 16px; min-height: 240px; }
+.setup-card .frm { max-width: 560px; }
+.setup-card .tbl { table-layout: fixed; width: 100%; }
+.setup-card .tbl td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.setup-card .tbl td:first-child { width: 28px; }
+.setup-card .tbl.setup-stack td:first-child { width: 16rem; color: var(--fg2); overflow-wrap: normal; }
+.setup-steps { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0 0 12px; list-style: none; counter-reset: st; border-bottom: 1px solid var(--line); }
+.setup-steps li { counter-increment: st; color: var(--mut); }
+.setup-steps li::before { content: counter(st) ". "; }
+.setup-steps li.on { color: var(--fg); font-weight: 600; }
+.setup-steps li.done { color: var(--ok-t); }
+
+@media (max-width: 1100px) { .s-figs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .s-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s-verdict h2 { font-size: var(--t-xl); }
+  .s-list li { flex-wrap: wrap; }
+}

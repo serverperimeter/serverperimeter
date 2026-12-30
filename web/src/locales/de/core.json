@@ -1,0 +1,160 @@
+{
+  "addresses": {
+    "one": "{count} Adresse",
+    "other": "{count} Adressen"
+  },
+  "unit": {
+    "s": "s",
+    "min": "min",
+    "h": "h",
+    "d": "d",
+    "days": {
+      "one": "{n} Tag",
+      "other": "{n} Tage"
+    }
+  },
+  "time": {
+    "ago": "vor {v}",
+    "permanent": "dauerhaft",
+    "expired": "abgelaufen"
+  },
+  "duration": {
+    "idle7d": "Entfällt nach 7 Tagen ohne Anfragen",
+    "idle1d": "Nach 1 Tag ohne Anfragen",
+    "idle30d": "Nach 30 Tagen ohne Anfragen",
+    "10m": "10 Minuten",
+    "15m": "15 Minuten",
+    "1h": "1 Stunde",
+    "24h": "24 Stunden",
+    "7d": "7 Tage, fest",
+    "perm": "dauerhaft"
+  },
+  "act": {
+    "ban": "IP-/Netzwerksperre",
+    "abuse": "AbuseIPDB",
+    "feed": "Bedrohungsliste",
+    "trap": "Honeypot",
+    "lock": "ALL DENY",
+    "rdns": "rDNS",
+    "ua": "UA-Regel",
+    "uatp": "UA-Tarpit",
+    "bot": "Bot-Sperre",
+    "fp": "Fingerabdruck",
+    "asn": "ASN",
+    "cc": "Land",
+    "url": "URL",
+    "rl": "Ratenbegrenzung",
+    "gfake": "gefälschtes Google",
+    "chal": "Prüfung",
+    "chal-ok": "Prüfung bestanden"
+  },
+  "kind": {
+    "ip": "IP",
+    "net": "Netzwerk",
+    "asn": "ASN",
+    "cc": "Land",
+    "fp": "Fingerabdruck",
+    "url": "URL"
+  },
+  "action": {
+    "deny": "Sperren",
+    "challenge": "Prüfung verlangen"
+  },
+  "api": {
+    "unreachable": "Server nicht erreichbar",
+    "session_ended": "Sitzung beendet"
+  },
+  "bot": {
+    "verified_tip": "Verifiziert (Reverse DNS)",
+    "fake_tip": "Gefälscht: Reverse-DNS-Verifizierung fehlgeschlagen",
+    "pending_tip": "Noch nicht verifiziert"
+  },
+  "n": {
+    "requests": {
+      "one": "{v} Anfrage",
+      "other": "{v} Anfragen"
+    },
+    "blocked": "{v} gesperrt",
+    "prefixes": {
+      "one": "{v} Präfix",
+      "other": "{v} Präfixe"
+    },
+    "ipv4": {
+      "one": "{v} IPv4-Adresse",
+      "other": "{v} IPv4-Adressen"
+    },
+    "ips": {
+      "one": "{v} IP",
+      "other": "{v} IPs"
+    }
+  },
+  "rule": {
+    "title": {
+      "ip": "IP-Regel",
+      "net": "Netzwerkregel",
+      "asn": "ASN-Regel",
+      "cc": "Länderregel",
+      "fp": "Fingerabdruckregel",
+      "url": "URL-Regel",
+      "any": "Regel"
+    },
+    "single_ip": "Einzelne IP",
+    "block_of": "Block von {ip} · {size}",
+    "net_applied": "verwendet wird die Netzwerkadresse {net}, nicht {addr}",
+    "wide_warn": "Dieser Bereich ist sehr groß; er kann echte Besucher einschließen.",
+    "do_ban": "Sperren",
+    "do_challenge": "Prüfung verlangen",
+    "protected_asn": "{asn} ist eine geschützte ASN; Regeln können nicht hinzugefügt werden.",
+    "action": "Aktion",
+    "deny": "Sperren (403)",
+    "no_fp_challenge": "Für Fingerabdrücke ist keine Prüfung verfügbar",
+    "duration": "Dauer",
+    "all_hosts": "Alle Hosts",
+    "note": "Notiz",
+    "optional": "optional",
+    "push_cf": "Auch an CF senden",
+    "add_failed": "Regel konnte nicht hinzugefügt werden",
+    "banned": "Gesperrt: {v}",
+    "challenge_added": "Prüfung hinzugefügt: {v}",
+    "added": "Regel hinzugefügt: {v}"
+  },
+  "unban": {
+    "ask": "Diese Regel entfernen?",
+    "failed": "Regel konnte nicht entfernt werden",
+    "done": "Regel entfernt: {v}"
+  },
+  "asn": {
+    "failed": "ASN-Details konnten nicht geladen werden: {e}",
+    "protected_note": "geschützte ASN: Regeln können nicht angewendet werden",
+    "protected": "geschützt",
+    "search_history": "Im Verlauf suchen",
+    "no_requests": "Keine Anfragen in den letzten 60 min",
+    "no_ips": "Keine Anfragen von dieser ASN in den letzten 60 min",
+    "no_prefixes": "Keine Präfixe gefunden",
+    "prefixes_shown": "… die ersten {n} von {total} werden angezeigt",
+    "statuses": "Statuscodes, letzte 60 min",
+    "countries": "Länder",
+    "hosts": "Hosts",
+    "ips": "IPs dieser ASN",
+    "last60": "letzte 60 min · {v}",
+    "blocks": "IP-Blöcke dieser ASN",
+    "col_country": "Land",
+    "col_requests": "Anfragen",
+    "banned": "gesperrt",
+    "ban": "sperren",
+    "ban_v": "{v} sperren",
+    "ipinfo_tip": "Auf ipinfo.io öffnen (neues Fenster, ohne Referrer)",
+    "unban": "{v} ist gesperrt · Sperre aufheben",
+    "unban_tip": "{v} ist derzeit gesperrt; zum Aufheben der Sperre klicken",
+    "unchallenge": "Prüfung für {v} aktiv · Entfernen",
+    "unchallenge_tip": "Für {v} ist die Prüfung aktiv; zum Entfernen klicken"
+  },
+  "ws": {
+    "on": "Live-Verbindung steht",
+    "off": "Keine Live-Verbindung; neuer Versuch läuft"
+  },
+  "pulse": {
+    "blocked": "{v} gesperrt",
+    "none": "keine Anfragen"
+  }
+}

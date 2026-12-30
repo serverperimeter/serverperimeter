@@ -1,0 +1,39 @@
+{
+  "admin_only": "Only an admin can change these settings.",
+  "setup_link": "Open setup check",
+  "look": {
+    "title": "Appearance, language and time",
+    "my_lang": "My language",
+    "my_theme": "My theme",
+    "personal": "Language and theme are stored in this browser and apply immediately.",
+    "tz": "Panel time zone",
+    "tz_hint": "All times are shown in this zone. Daily summaries are grouped in the server's zone ({tz}).",
+    "server_lang": "Notification language",
+    "server_lang_hint": "Language of Telegram, webhook and email texts.",
+    "brand": "Product name",
+    "saved": "Settings saved"
+  },
+  "sites": {
+    "title": "Sites",
+    "cpanel": { "one": "Sites are read from cPanel: {n} host name. You do not need to keep a list.", "other": "Sites are read from cPanel: {n} host names. You do not need to keep a list." },
+    "label": "Host names (one per line)",
+    "hint": "If you leave this empty, sites are read from the web server's virtual hosts or, if those cannot be read, found from the traffic of the last {days} days. If the list is filled, only the names you entered are shown. You do not need to enter www; for all subdomains enter *.example.com.",
+    "from_settings": { "one": "Using the {n} host name you entered.", "other": "Using the {n} host names you entered." },
+    "from_web": { "one": "{n} site found in the web server configuration.", "other": "{n} sites found in the web server configuration." },
+    "from_traffic": { "one": "{n} site found from traffic.", "other": "{n} sites found from traffic." },
+    "names": "Known sites",
+    "limits": "Without cPanel, the accounts are unknown and resource use per account is not shown. WordPress detection and writing the IndexNow key into the folder work only for sites whose folder was read from the web server configuration.",
+    "saved": "Site list saved"
+  },
+  "role": { "viewer": "Viewer", "operator": "Operator", "admin": "Admin" },
+  "plugins": {
+    "title": "Plugins",
+    "help": "A plugin that is off disappears from the menu and its data is not served.",
+    "not_found": "not found on this server",
+    "saved": "Plugin setting saved",
+    "saved_restart": "Saved. The background job stops or starts when the service restarts.",
+    "memory": { "name": "Memory monitoring", "desc": "Who uses memory, services, scheduled jobs, out-of-memory events." },
+    "mysql": { "name": "MySQL monitoring", "desc": "Live queries, locks, slow queries, tables, sign-ins." },
+    "server": { "name": "Server health", "desc": "CPU, disks, services, site health and the server's own requests." }
+  }
+}

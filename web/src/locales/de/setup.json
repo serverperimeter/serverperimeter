@@ -1,0 +1,105 @@
+{
+  "title": "{brand} einrichten",
+  "step": {
+    "env": "Umgebungsprüfung",
+    "alerts": "Warnungen",
+    "locale": "Sprache und Zeit",
+    "plugins": "Erweiterungen"
+  },
+  "next": "Weiter",
+  "back": "Zurück",
+  "finish": "Einrichtung abschließen",
+  "done": "Einrichtung abgeschlossen",
+  "to_panel": "Zurück zum Panel",
+  "state": {
+    "ok": "bereit",
+    "auto": "selbstsigniert",
+    "empty": "noch keine Anfragen",
+    "missing": "nicht gefunden",
+    "denied": "kein Zugriff",
+    "notfile": "keine Datei",
+    "notdir": "kein Verzeichnis",
+    "nothaproxy": "keine Antwort von HAProxy",
+    "format": "Zeilen haben nicht das erwartete Format",
+    "clock": "die HAProxy-Uhr läuft nicht in UTC",
+    "badcert": "Schlüssel und Zertifikat konnten nicht gelesen werden",
+    "off": "aus, die Verbindung ist unverschlüsselt",
+    "busy": "Port belegt",
+    "nocpanel": "kein cPanel, nicht nötig"
+  },
+  "fix": {
+    "format": "Die log-format-Zeile des Panels muss in den Frontends stehen, die Sie schützen; siehe den HAProxy-Abschnitt der Installationsanleitung.",
+    "clock": "Setzen Sie TZ=UTC für den HAProxy-Dienst; sonst erscheinen Anfragen zur falschen Uhrzeit.",
+    "nothaproxy": "Dies muss der Pfad aus der Zeile „stats socket“ von HAProxy sein."
+  },
+  "env": {
+    "intro": "Die Dateien und Verbindungen, die das Panel auf {host} benötigt, wurden geprüft.",
+    "blocked": "Fehlgeschlagene Pflichtprüfungen: {n}. Sie können ohne Behebung fortfahren, aber die zugehörigen Ansichten funktionieren dann nicht.",
+    "ready": "Alle Pflichtprüfungen bestanden.",
+    "recheck": "Erneut prüfen"
+  },
+  "stack": {
+    "title": "Auf diesem Server gefunden",
+    "os": "Betriebssystem",
+    "panel": "Verwaltungspanel",
+    "web": "Webserver",
+    "http": "Port 80 belegt durch",
+    "https": "Port 443 belegt durch",
+    "backend": "Adresse hinter HAProxy",
+    "none": "keine"
+  },
+  "path": {
+    "file": "Gespeicherte Werte werden in {file} geschrieben.",
+    "edit": "Ändern",
+    "edit_label": "{name}: ändern",
+    "check": "Prüfen",
+    "checked": "Prüfung: {state}",
+    "reset": "Auf den Standardwert zurücksetzen ({value})",
+    "saved": "Gespeichert",
+    "waiting": "Gilt nach einem Neustart: {value}",
+    "src_env": "Stammt aus der Umgebungsvariablen {env}. Eine Umgebungsvariable hat immer Vorrang; bearbeiten Sie zum Ändern die Service-Unit.",
+    "src_file": "Stammt aus der Konfigurationsdatei.",
+    "src_default": "Standardwert.",
+    "db_note": "Hier nicht änderbar: Zum Verschieben der Datenbank muss das Panel gestoppt werden.",
+    "restart": "Gespeicherte Werte gelten nach einem Neustart. Das Panel startet sich nicht selbst neu; führen Sie auf dem Server Folgendes aus:"
+  },
+  "check": {
+    "socket": "HAProxy-Admin-Socket",
+    "socket_why": "Darüber werden Regeln an HAProxy übertragen.",
+    "log": "HAProxy-Protokolldatei",
+    "log_why": "Daraus werden die Anfragen gelesen.",
+    "maps": "Map-Verzeichnis",
+    "maps_why": "Regeln werden auch hier gespeichert, damit sie Neustarts überdauern. Muss mit dem Pfad in haproxy.cfg übereinstimmen.",
+    "cfg": "HAProxy-Konfiguration",
+    "cfg_why": "Entscheidungsreihenfolge und Ratenbegrenzung werden in markierte Blöcke dieser Datei geschrieben.",
+    "geoip": "Länder-Map",
+    "geoip_why": "Für Länderregeln und die Ansicht „Geografie“.",
+    "asn": "ASN-Map",
+    "asn_why": "Für Netzbetreiber und ASN-Regeln.",
+    "asnnames": "ASN-Namen",
+    "asnnames_why": "Um die Namen der Netzbetreiber anzuzeigen.",
+    "cf": "Cloudflare-Adressen",
+    "cf_why": "Diese Adressen werden nie gesperrt.",
+    "cpanel": "cPanel-Domaindatei",
+    "cpanel_why": "Optional. Ist die Datei vorhanden, werden Websites, ihre Konten und Ordner daraus gelesen. Sonst stammen die Websites aus der Liste in den Einstellungen, den virtuellen Hosts des Webservers oder dem Datenverkehr.",
+    "cert": "TLS-Zertifikat",
+    "cert_why": "Eine PEM-Datei mit Schlüssel und Zertifikat; geben Sie auto für ein selbstsigniertes Zertifikat ein.",
+    "port": "Panel-Port",
+    "port_why": "Über diesen Port öffnen Sie das Panel. Wenn Sie ihn ändern, geben Sie ihn auch in der Firewall frei.",
+    "chalport": "Port der Browserprüfung",
+    "chalport_why": "HAProxy sendet Prüfungsanfragen an diesen Port auf 127.0.0.1; er muss mit haproxy.cfg übereinstimmen.",
+    "db": "Datenbank",
+    "db_why": "Hier liegen Regeln, Benutzer und Statistiken."
+  },
+  "alerts": {
+    "intro": "Warnungen zu Angriffen, Fehlerspitzen und Verlangsamungen werden an Telegram gesendet. Dieser Schritt ist optional.",
+    "how1": "Schreiben Sie @BotFather auf Telegram an und senden Sie /newbot; fügen Sie das erhaltene Token hier ein.",
+    "how2": "Fügen Sie den Bot der Gruppe hinzu, die Warnungen erhalten soll, oder senden Sie dem Bot eine Nachricht.",
+    "how3": "Geben Sie die Chat-ID ein (Gruppen-IDs beginnen mit einem Minuszeichen) und senden Sie eine Testnachricht.",
+    "test": "Speichern und Testnachricht senden",
+    "skip": "Wenn Sie dies leer lassen, bleiben Warnungen ausgeschaltet; Sie können sie später in den Einstellungen einschalten."
+  },
+  "plugins": {
+    "intro": "Der Kern des Produkts ist die HAProxy-Sicherheit. Die Ansichten zur Serverüberwachung sind optional."
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ tx.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ tx.title }} · {{ ui.brand }}</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<script>{% include "_boot.js" %}</script>
+<link rel="stylesheet" href="/static/dist/bundle.css">
+</head>
+<body class="auth">
+<form class="auth-card" method="post" action="/login">
+  <h1>{{ ui.brand }}</h1>
+  {% if users %}
+  <p class="mut">{{ tx.sub }}</p>
+  <label for="user">{{ tx.user }}</label>
+  <input class="in" id="user" type="text" name="user" value="{{ name }}" autocomplete="username" autocapitalize="none" spellcheck="false" {% if not name %}autofocus{% endif %} required>
+  <label for="password">{{ tx.pass }}</label>
+  <input class="in" id="password" type="password" name="password" autocomplete="current-password" {% if name %}autofocus{% endif %} required>
+  {% if totp %}
+  <label for="code">{{ tx.code }}</label>
+  <input class="in mono" id="code" type="text" name="code" inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" autocomplete="one-time-code" placeholder="000000" aria-describedby="code-hint">
+  <span class="mut small" id="code-hint">{{ tx.code_hint }}</span>
+  {% endif %}
+  <button class="btn pri" type="submit">{{ tx.submit }}</button>
+  {% if error %}<div class="dlg-err" role="alert">{{ error }}</div>{% endif %}
+  {% else %}
+  <p>{{ tx.no_users }}</p>
+  <pre class="mono small">serverperimeter user add admin</pre>
+  {% endif %}
+</form>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Security check</title>
+<style>
+html{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2328;background:#f4f5f7}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+main{box-sizing:border-box;width:100%;max-width:30rem;margin:1rem;padding:1.75rem 2rem;background:#fff;border:1px solid #d8dde3;border-radius:6px}
+h1{font-size:1.2rem;margin:0 0 .5rem}
+p{margin:.5rem 0}
+#bar{height:4px;margin:1.25rem 0 .75rem;background:#e6e9ed;border-radius:2px;overflow:hidden}
+#bar i{display:block;width:0;height:100%;background:#2563c9;transition:width .4s}
+small{color:#5c6670}
+noscript p{color:#9a2b1b}
+</style>
+</head>
+<body>
+<main>
+<h1 id="h">Checking your connection</h1>
+<p id="m">Your browser is running a short check. The page will open in a few seconds.</p>
+<div id="bar"><i id="p"></i></div>
+<noscript><p>This check needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<p><small id="s">This check protects the site from automated traffic. If the problem continues, contact the site owner.</small></p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var M = document.getElementById("m"), P = document.getElementById("p");
+  // Page language: Turkish for Turkish browsers, English for everyone else.
+  var TR = /^tr/i.test(navigator.language || "");
+  function L(en, tr) { return TR ? tr : en; }
+  if (TR) {
+    document.documentElement.lang = "tr";
+    document.title = "Güvenlik kontrolü";
+    document.getElementById("h").textContent = "Bağlantınız kontrol ediliyor";
+    M.textContent = "Tarayıcınız kısa bir doğrulama yapıyor. Birkaç saniye içinde sayfaya yönlendirileceksiniz.";
+    document.getElementById("s").textContent = "Bu kontrol siteyi otomatik trafiğe karşı korur. Sorun sürerse site yöneticisine başvurun.";
+  }
+  function say(t) { M.textContent = t; }
+  function bar(f) { P.style.width = Math.min(95, Math.round(f * 100)) + "%"; }
+  if (!window.fetch || !window.Promise || !window.Uint8Array || !window.JSON) {
+    say(L("Your browser does not support this check. Try again with an up-to-date browser.", "Tarayıcınız bu doğrulamayı desteklemiyor. Güncel bir tarayıcıyla tekrar deneyin."));
+    return;
+  }
+
+  // Stop instead of reloading forever when the browser does not keep the cookie.
+  var KEY = "hpm_chal", now = Date.now(), marks = [];
+  try { marks = JSON.parse(sessionStorage.getItem(KEY) || "[]").filter(function (t) { return now - t < 120000; }); } catch (e) {}
+  if (marks.length >= 3) {
+    say(L("The check passed, but your browser does not keep the cookie. Allow cookies for this site and reload the page.", "Doğrulama tamamlandı ama tarayıcınız çerezi saklamıyor. Bu site için çerezlere izin verip sayfayı yenileyin."));
+    return;
+  }
+
+  function bytes(s) { var b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255; return b; }
+  function zeroBits(h) {
+    var n = 0;
+    for (var i = 0; i < h.length; i++) {
+      var x = h[i];
+      if (x === 0) { n += 8; continue; }
+      while (!(x & 128)) { n++; x <<= 1; }
+      break;
+    }
+    return n;
+  }
+
+  // WebCrypto is missing on plain http pages: the same SHA-256 in plain JavaScript.
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var W = new Uint32Array(64);
+  function sha256(msg) {
+    var l = msg.length, nb = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(nb), dv = new DataView(m.buffer);
+    m.set(msg); m[l] = 0x80;
+    dv.setUint32(nb - 4, (l * 8) >>> 0); dv.setUint32(nb - 8, Math.floor(l / 0x20000000));
+    var h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a,
+        h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19, i, x, y;
+    for (var o = 0; o < nb; o += 64) {
+      for (i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);
+      for (i = 16; i < 64; i++) {
+        x = W[i - 15]; y = W[i - 2];
+        W[i] = (W[i - 16] + ((x >>> 7 | x << 25) ^ (x >>> 18 | x << 14) ^ (x >>> 3)) + W[i - 7] +
+                ((y >>> 17 | y << 15) ^ (y >>> 19 | y << 13) ^ (y >>> 10))) | 0;
+      }
+      var a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (i = 0; i < 64; i++) {
+        var t1 = (h + ((e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+        var t2 = (((a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0;
+      h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0;
+    }
+    var out = new Uint8Array(32), odv = new DataView(out.buffer), hs = [h0, h1, h2, h3, h4, h5, h6, h7];
+    for (i = 0; i < 8; i++) odv.setUint32(i * 4, hs[i] >>> 0);
+    return out;
+  }
+
+  var subtle = window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function" ? window.crypto.subtle : null;
+
+  function solveSubtle(n, d) {
+    var pre = n + ":", c = 0, B = 256, total = Math.pow(2, d);
+    return new Promise(function (resolve, reject) {
+      (function step() {
+        var ps = [];
+        for (var i = 0; i < B; i++) ps.push(subtle.digest("SHA-256", bytes(pre + (c + i))));
+        Promise.all(ps).then(function (hs) {
+          for (var i = 0; i < B; i++) if (zeroBits(new Uint8Array(hs[i])) >= d) return resolve(c + i);
+          c += B; bar(c / total); step();
+        }, reject);
+      })();
+    });
+  }
+
+  function solveJs(n, d) {
+    var pre = n + ":", c = 0, total = Math.pow(2, d);
+    return new Promise(function (resolve) {
+      (function step() {
+        for (var end = c + 3000; c < end; c++) if (zeroBits(sha256(bytes(pre + c))) >= d) return resolve(c);
+        bar(c / total); setTimeout(step, 0);
+      })();
+    });
+  }
+
+  function solve(n, d) {
+    if (!subtle) return solveJs(n, d);
+    return solveSubtle(n, d).catch(function () { subtle = null; return solveJs(n, d); });
+  }
+
+  function json(r) {
+    return r.json().then(function (j) { return { ok: r.ok, j: j || {} }; }, function () { return { ok: false, j: {} }; });
+  }
+
+  function attempt(left) {
+    var nonce;
+    fetch("/__hpm/nonce", { cache: "no-store", credentials: "same-origin" })
+      .then(json)
+      .then(function (r) {
+        if (!r.ok || !r.j.n) throw new Error("nonce");
+        nonce = r.j.n;
+        return solve(nonce, r.j.d);
+      })
+      .then(function (c) {
+        return fetch("/__hpm/verify", {
+          method: "POST", cache: "no-store", credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ n: nonce, c: String(c) })
+        });
+      })
+      .then(json)
+      .then(function (r) {
+        if (!r.ok || !r.j.ok) throw new Error(r.j.err || "verify");
+        P.style.width = "100%";
+        say(L("Verified, loading the page…", "Doğrulandı, sayfa yükleniyor…"));
+        try { marks.push(Date.now()); sessionStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {}
+        if (location.hash) location.reload(); else location.replace(location.href);
+      })
+      .catch(function () {
+        if (left > 0) { say(L("Trying again…", "Doğrulama yeniden deneniyor…")); setTimeout(function () { attempt(left - 1); }, 1500); return; }
+        say(L("The check could not be completed. Reload the page and try again.", "Doğrulama tamamlanamadı. Sayfayı yenileyip tekrar deneyin."));
+      });
+  }
+
+  attempt(2);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/* Genel: en önemli üç gösterge (istek/sn, engellenen, 5xx) büyük */
+.readouts .ro.pri .v { font-size: var(--t-2xl); }
+
+/* AbuseIPDB: parça parça çizilen tabloların sonundaki gözlem noktası */
+.row-sentinel { height: 1px; overflow-anchor: none; }

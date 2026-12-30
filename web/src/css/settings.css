@@ -1,0 +1,50 @@
+/* Ayarlar sayfası: bölüm yerleşimi, hesap, kullanıcılar, API anahtarları. */
+.digest-pre { margin: 0 0 10px; font-family: var(--mono); font-size: var(--t-sm); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.set-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.set-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 12px; align-items: start; }
+.set-one { max-width: 720px; }
+.set-sec .btnrow .sub { white-space: normal; }
+.set-sec .frm .set-wide { grid-column: 1 / -1; }
+.set-p { margin: 0 0 10px; color: var(--fg2); font-size: var(--t-sm); }
+.set-k { color: var(--mut); font-size: var(--t-sm); }
+
+.set-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0 0 10px; }
+.set-facts dt { color: var(--mut); }
+.set-facts dd { margin: 0; overflow-wrap: anywhere; }
+.tbl td.set-sites { white-space: normal; min-width: 150px; max-width: 320px; overflow-wrap: anywhere; }
+.tbl.set-auto { table-layout: auto; }
+.tbl td.set-path { white-space: normal; overflow-wrap: anywhere; }
+
+/* QR her iki temada açık zeminde kalır: SVG kendi beyaz zeminini ve kenar boşluğunu taşır */
+.set-totp { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.set-totp > :last-child { flex: 1 1 220px; min-width: 0; }
+.set-qr { flex: none; border-radius: var(--rs); overflow: hidden; }
+.set-qr svg { display: block; }
+.set-totp .hint { margin-top: 8px; }
+
+.set-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 10px; border: 1px solid var(--line2); border-radius: var(--rs); background: var(--bg3); }
+.set-ask > span { flex: 1 1 200px; }
+.set-copy { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0 12px; }
+.set-copy code { flex: 1 1 auto; min-width: 0; padding: 6px 8px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+
+/* lisans */
+.lic-state { margin: 0 0 12px; }
+.lic-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0 0 10px; font-size: var(--t-sm); }
+.lic-facts dt { color: var(--mut); }
+.lic-facts dd { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; overflow-wrap: anywhere; }
+.lic-form { display: grid; gap: 6px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.lic-form label { font-size: var(--t-sm); }
+.lic-form h4 { margin: 0 0 4px; }
+.lic-form .lic-state { margin: 0; }
+.lic-form .lic-facts { margin: 4px 0; }
+.lic-form + .lic-facts { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.lic-links { margin: 6px 0; }
+.lic-paste { margin-top: 14px; }
+.lic-paste > summary { cursor: pointer; color: var(--fg2); font-size: var(--t-sm); }
+.lic-paste > summary:hover { color: var(--fg); }
+.lic-paste > .lic-form { margin-top: 10px; }
+.lic-form textarea { width: 100%; resize: vertical; word-break: break-all; }
+.lic-mods { list-style: none; margin: 8px 0 0; padding: 0; }
+.lic-mods li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: var(--t-sm); }
+.lic-lock { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--line2); border-radius: var(--r); background: var(--bg2); font-size: var(--t-sm); }
+.lic-lock span { color: var(--fg2); flex: 1 1 260px; }

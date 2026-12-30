@@ -1,0 +1,22 @@
+venv/
+node_modules
+__pycache__/
+*.pyc
+hpm.db*
+archive/
+backups/
+release/
+feedcache/
+static/dist/
+static/**/*.gz
+static/**/*.br
+*.log
+.env
+local.json
+tests/cloud/results/
+rs-peer.key
+
+/serverperimeter
+web/ui/target/
+# the paid modules: a repository of their own
+/pro/

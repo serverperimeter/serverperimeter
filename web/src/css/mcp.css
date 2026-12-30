@@ -1,0 +1,30 @@
+/* Ayarlar · yapay zekâ ajanları (MCP) */
+.mcp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.mcp-wide { grid-column: 1 / -1; }
+.mcp-intro { margin: 0 0 10px; color: var(--fg2); }
+.mcp-lim { margin: 8px 0 12px; padding-top: 12px; border-top: 1px solid var(--line); grid-template-columns: minmax(0, 170px) minmax(0, 1fr); }
+.mcp-code { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0; }
+.mcp-code pre { flex: 1 1 auto; min-width: 0; margin: 0; padding: 8px 10px; max-height: 300px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: var(--t-sm); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: var(--rs); }
+.mcp-code .btn { flex: none; }
+.mcp-steps { margin: 14px 0 0; padding-left: 22px; display: grid; gap: 16px; }
+.mcp-steps .seg { margin-top: 8px; max-width: 100%; }
+.mcp-steps .hint { margin-top: 4px; }
+.mcp-tools td { white-space: normal; vertical-align: top; }
+.mcp-tools td:first-child, .mcp-tools td:nth-child(n+3) { white-space: nowrap; }
+
+@media (max-width: 1000px) { .mcp { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .mcp-lim { grid-template-columns: minmax(0, 1fr); }
+  .mcp-lim > span:empty { display: none; }
+  .mcp-code { flex-direction: column; }
+  .mcp-code pre { width: 100%; box-sizing: border-box; }
+  .mcp-steps .seg { flex-wrap: wrap; }
+  /* tablo satırı → başlık + açıklama + rol: yatay kaydırma olmasın */
+  .mcp-tools thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mcp-tools, .mcp-tools tbody { display: block; }
+  .mcp-tools tr { display: grid; grid-template-columns: 1fr auto; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  .mcp-tools td { display: block; border-bottom: 0; }
+  .mcp-tools td:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+  .mcp-tools td:nth-child(3) { grid-row: 1; grid-column: 2; }
+  .mcp-tools td:nth-child(4) { grid-row: 3; grid-column: 1 / -1; }
+}

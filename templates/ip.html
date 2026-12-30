@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ ip }} · IP profili · ServerPerimeter</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<script>{% include "_boot.js" %}</script>
+<link rel="stylesheet" href="/static/dist/bundle.css?v={{ asset_v }}">
+<link rel="preload" href="/static/dist/bundle.wasm?v={{ asset_v }}" as="fetch" type="application/wasm" crossorigin>
+<script type="module">import init from '/static/dist/bundle.js?v={{ asset_v }}'; init({ module_or_path: '/static/dist/bundle.wasm?v={{ asset_v }}' });</script>
+</head>
+<body class="ipp" data-page="ip" data-v="{{ asset_v }}" data-ip="{{ ip }}" data-tz="{{ ui.tz }}" data-server-tz="{{ ui.server_tz }}" data-brand="{{ ui.brand }}" data-server-ip="{{ ui.server_ip }}" data-protected-asns="{{ ui.protected_asns }}" data-user="{{ me.name }}" data-role="{{ me.role }}">
+<main class="ipp-main" id="ipp"><div class="empty">Yükleniyor…</div></main>
+<div class="modal-back" id="modal" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+</body>
+</html>

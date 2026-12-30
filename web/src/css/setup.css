@@ -1,0 +1,11 @@
+/* Kurulum sihirbazı: satır içi yol düzenleme */
+.setup-card .paths td:last-child { width: 28%; }
+.path-val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; }
+.path-val code { overflow-wrap: anywhere; font-size: var(--t-sm); }
+.path-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 4px; }
+.path-edit .in { flex: 1 1 100%; min-width: 0; }
+.path-edit #s-pathres { flex: 1 1 100%; min-height: 1.4em; }
+@media (max-width: 560px) {
+  .setup-card { padding: 16px 14px; }
+  .setup-card .paths td:last-child { width: 34%; }
+}

@@ -1,0 +1,58 @@
+/* Basit mod: etki önizlemesi, geri alma bildirimi, tek site sayfası, ilk kullanım turu. (Ortak .s-* kuralları product.css'te.) */
+
+.s-wrap { white-space: normal; overflow-wrap: anywhere; }
+.s-foot { text-align: center; }
+
+/* ---------- etki önizlemesi ---------- */
+.dlg.decide-dlg { max-height: calc(100vh - 32px); overflow: auto; }
+.decide-dlg .dlg-foot { flex-wrap: wrap; }
+.decide-dlg .s-facts dd { min-width: 0; overflow-wrap: anywhere; }
+.decide-dlg .s-facts .in { max-width: 100%; }
+.s-why { margin: 0; color: var(--fg2); overflow-wrap: anywhere; }
+.s-impact { margin: 14px 0 10px; padding: 10px 12px; background: var(--bg3); border-radius: var(--r); }
+.s-impact h5 { margin: 0 0 4px; }
+.s-impact p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.s-impact .warnline { margin: 0; }
+.s-bots { margin-bottom: 10px; padding: 10px 12px; border: 2px solid var(--deny); border-radius: var(--rs); background: var(--deny-w); color: var(--deny-t); }
+.s-bots b { font-size: var(--t-lg); }
+.s-undo { display: flex; align-items: center; gap: 14px; }
+
+/* ---------- tek site ---------- */
+.s-site .h b a { color: var(--fg); }
+.s-site .h b a:hover { text-decoration: underline; }
+.s-site .s-open { margin-top: 10px; }
+.s-crumb { display: flex; align-items: center; gap: 10px; min-height: 28px; }
+#st-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#st-verdict > div { min-width: 0; }
+#st-verdict h2, #st-verdict p { overflow-wrap: anywhere; }
+.s-verdict.none { border-left-color: var(--dim); }
+.s-trend { display: flex; align-items: stretch; gap: 2px; height: 120px; border-bottom: 1px solid var(--line2); }
+.s-trend > span { flex: 1 1 0; min-width: 0; display: flex; align-items: flex-end; }
+.s-trend > span:hover { background: var(--bg3); }
+.s-trend i { width: 100%; display: flex; align-items: flex-end; background: var(--acc); border-radius: 2px 2px 0 0; overflow: hidden; }
+.s-trend b { width: 100%; background: var(--deny); }
+.s-trend-x { display: flex; justify-content: space-between; margin-top: 4px; }
+.s-leg i.acc { background: var(--acc); }
+.s-why-list { list-style: none; margin: 0; padding: 4px 14px 12px; }
+.s-why-list li { position: relative; display: flex; justify-content: space-between; gap: 14px; padding: 9px 0 8px; }
+.s-why-list i { position: absolute; left: 0; bottom: 2px; height: 3px; border-radius: 2px; background: var(--deny); }
+.s-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 14px; border-top: 1px solid var(--line); }
+
+/* ---------- tur ---------- */
+.s-tour { position: fixed; inset: 0; z-index: 65; overflow: hidden; }
+.s-tour.dim { background: var(--scrim); }
+.s-tour-spot { position: absolute; border: 2px solid var(--acc); border-radius: var(--r); box-shadow: 0 0 0 200vmax var(--scrim); }
+.s-tour-card { position: absolute; left: 0; top: 0; width: min(340px, calc(100vw - 24px)); padding: 14px 16px; background: var(--bg2); border: 1px solid var(--line2); border-radius: 8px; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
+.s-tour-card:focus { outline: none; }
+.s-tour-card h2 { margin: 2px 0 6px; font-size: var(--t-lg); font-weight: 650; }
+.s-tour-card p { margin: 0; color: var(--fg2); }
+.s-tour-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .s-tour-spot { transition: left .16s ease-out, top .16s ease-out, width .16s ease-out, height .16s ease-out; }
+  .s-tour-card { transition: transform .16s ease-out; }
+}
+
+@media (max-width: 720px) {
+  .toast.s-undo { max-width: calc(100vw - 32px); }
+  #tab-saldiri #s-ips, #tab-engel #s-bans { overflow-x: auto; }
+}

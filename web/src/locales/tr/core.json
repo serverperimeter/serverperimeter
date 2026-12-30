@@ -1,0 +1,129 @@
+{
+  "addresses": { "one": "{count} adres", "other": "{count} adres" },
+  "unit": {
+    "s": "sn",
+    "min": "dk",
+    "h": "sa",
+    "d": "g",
+    "days": { "one": "{n} gün", "other": "{n} gün" }
+  },
+  "time": {
+    "ago": "{v} önce",
+    "permanent": "kalıcı",
+    "expired": "doldu"
+  },
+  "duration": {
+    "idle7d": "7 gün istek gelmezse düşsün",
+    "idle1d": "1 gün istek gelmezse",
+    "idle30d": "30 gün istek gelmezse",
+    "10m": "10 dakika",
+    "15m": "15 dakika",
+    "1h": "1 saat",
+    "24h": "24 saat",
+    "7d": "7 gün sabit",
+    "perm": "kalıcı"
+  },
+  "act": {
+    "ban": "IP/ağ ban",
+    "abuse": "AbuseIPDB",
+    "feed": "tehdit akışı",
+    "trap": "honeypot",
+    "lock": "ALL DENY",
+    "rdns": "rDNS",
+    "ua": "UA kuralı",
+    "uatp": "UA yavaşlatma",
+    "bot": "bot engeli",
+    "fp": "parmak izi",
+    "asn": "ASN",
+    "cc": "ülke",
+    "url": "URL",
+    "rl": "hız sınırı",
+    "gfake": "sahte Google",
+    "chal": "challenge",
+    "chal-ok": "challenge geçti"
+  },
+  "kind": { "ip": "IP", "net": "Ağ", "asn": "ASN", "cc": "Ülke", "fp": "Parmak izi", "url": "URL" },
+  "action": { "deny": "Engelle", "challenge": "Challenge" },
+  "api": { "unreachable": "Sunucuya ulaşılamadı", "session_ended": "Oturum kapandı" },
+  "bot": {
+    "verified_tip": "Doğrulandı (ters DNS)",
+    "fake_tip": "Sahte: ters DNS doğrulaması başarısız",
+    "pending_tip": "Henüz doğrulanmadı"
+  },
+  "n": {
+    "requests": { "one": "{v} istek", "other": "{v} istek" },
+    "blocked": "{v} engellenen",
+    "prefixes": { "one": "{v} önek", "other": "{v} önek" },
+    "ipv4": { "one": "{v} IPv4 adres", "other": "{v} IPv4 adres" },
+    "ips": { "one": "{v} IP", "other": "{v} IP" }
+  },
+  "rule": {
+    "title": {
+      "ip": "IP kuralı",
+      "net": "Ağ kuralı",
+      "asn": "ASN kuralı",
+      "cc": "Ülke kuralı",
+      "fp": "Parmak izi kuralı",
+      "url": "URL kuralı",
+      "any": "Kural"
+    },
+    "single_ip": "Tek IP",
+    "block_of": "{ip} bloğu · {size}",
+    "net_applied": "{addr} değil ağ adresi {net} uygulanır",
+    "wide_warn": "Çok geniş bir aralık; gerçek ziyaretçileri de kapsayabilir.",
+    "do_ban": "Banla",
+    "do_challenge": "Challenge'a al",
+    "protected_asn": "{asn} korumalı ASN; kural eklenemez.",
+    "action": "Aksiyon",
+    "deny": "Engelle (403)",
+    "no_fp_challenge": "Parmak izi için challenge haritası yok",
+    "duration": "Süre",
+    "all_hosts": "Tüm hostlar",
+    "note": "Not",
+    "optional": "isteğe bağlı",
+    "push_cf": "CF'ye de gönder",
+    "add_failed": "Kural eklenemedi",
+    "banned": "Banlandı: {v}",
+    "challenge_added": "Challenge eklendi: {v}",
+    "added": "Kural eklendi: {v}"
+  },
+  "unban": {
+    "ask": "Kural kaldırılsın mı?",
+    "failed": "Kaldırılamadı",
+    "done": "Kural kaldırıldı: {v}"
+  },
+  "asn": {
+    "failed": "ASN ayrıntısı alınamadı: {e}",
+    "protected_note": "korumalı ASN: kural uygulanamaz",
+    "protected": "korumalı",
+    "search_history": "Geçmişte ara",
+    "no_requests": "Son 60 dk istek yok",
+    "no_ips": "Son 60 dk bu ASN'den istek gelmedi",
+    "no_prefixes": "Önek bulunamadı",
+    "prefixes_shown": "… ilk {n} / {total} gösteriliyor",
+    "statuses": "Son 60 dk durum kodları",
+    "countries": "Ülkeler",
+    "hosts": "Hostlar",
+    "ips": "Bu ASN'den gelen IP'ler",
+    "last60": "son 60 dk · {v}",
+    "blocks": "ASN'in kapsadığı IP blokları",
+    "col_country": "Ülke",
+    "col_requests": "İstek",
+    "banned": "banlı",
+    "ban": "banla",
+    "ban_v": "{v} banla",
+    "ipinfo_tip": "ipinfo.io'da aç (yeni pencere, referrer gönderilmez)",
+    "unban": "{v} banlı · Banı aç",
+    "unban_tip": "{v} şu an banlı; tıkla, banı kaldır",
+    "unchallenge": "{v} challenge açık · Kaldır",
+    "unchallenge_tip": "{v} için challenge açık; tıkla, kaldır"
+  },
+  "ws": {
+    "on": "Canlı bağlantı açık",
+    "off": "Canlı bağlantı yok; yeniden deneniyor"
+  },
+  "pulse": {
+    "blocked": "{v} engellendi",
+    "none": "istek yok"
+  }
+}

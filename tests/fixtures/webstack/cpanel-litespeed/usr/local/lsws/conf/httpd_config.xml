@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<httpServerConfig>
+  <loadApacheConf>1</loadApacheConf>
+  <apacheConfFile>/etc/apache2/conf/httpd.conf</apacheConfFile>
+  <apachePortOffset>0</apachePortOffset>
+  <useIpInProxyHeader>1</useIpInProxyHeader>
+  <security>
+    <accessControl>
+      <allow>ALL, 173.245.48.0/20T</allow>
+    </accessControl>
+  </security>
+</httpServerConfig>

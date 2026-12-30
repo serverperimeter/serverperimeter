@@ -1,0 +1,64 @@
+{
+  "admin_only": "Nur ein Administrator kann diese Einstellungen ändern.",
+  "setup_link": "Einrichtungsprüfung öffnen",
+  "look": {
+    "title": "Darstellung, Sprache und Zeit",
+    "my_lang": "Meine Sprache",
+    "my_theme": "Mein Design",
+    "personal": "Sprache und Design gelten nur für diesen Browser und werden sofort übernommen.",
+    "tz": "Zeitzone des Panels",
+    "tz_hint": "Alle Zeiten werden in dieser Zeitzone angezeigt. Tageszusammenfassungen werden nach der Zeitzone des Servers ({tz}) gruppiert.",
+    "server_lang": "Sprache der Benachrichtigungen",
+    "server_lang_hint": "Sprache der Texte für Telegram, Webhook und E-Mail.",
+    "brand": "Produktname",
+    "saved": "Einstellungen gespeichert"
+  },
+  "sites": {
+    "title": "Websites",
+    "cpanel": {
+      "one": "Die Websites werden aus cPanel gelesen: {n} Hostname. Sie müssen keine Liste führen.",
+      "other": "Die Websites werden aus cPanel gelesen: {n} Hostnamen. Sie müssen keine Liste führen."
+    },
+    "label": "Hostnamen (einer pro Zeile)",
+    "hint": "Wenn Sie das Feld leer lassen, werden Websites aus den virtuellen Hosts des Webservers gelesen oder, falls das nicht möglich ist, aus dem Datenverkehr der letzten {days} Tage ermittelt. Ist die Liste gefüllt, werden nur die eingetragenen Namen angezeigt. www müssen Sie nicht eintragen; für alle Subdomains tragen Sie *.example.com ein.",
+    "from_settings": {
+      "one": "Verwendet wird der {n} von Ihnen eingetragene Hostname.",
+      "other": "Verwendet werden die {n} von Ihnen eingetragenen Hostnamen."
+    },
+    "from_web": {
+      "one": "{n} Website in der Webserver-Konfiguration gefunden.",
+      "other": "{n} Websites in der Webserver-Konfiguration gefunden."
+    },
+    "from_traffic": {
+      "one": "{n} Website aus dem Datenverkehr ermittelt.",
+      "other": "{n} Websites aus dem Datenverkehr ermittelt."
+    },
+    "names": "Bekannte Websites",
+    "limits": "Ohne cPanel sind die Konten unbekannt, der Ressourcenverbrauch pro Konto wird nicht angezeigt. Die WordPress-Erkennung und das Schreiben des IndexNow-Schlüssels in den Ordner funktionieren nur bei Websites, deren Ordner aus der Webserver-Konfiguration gelesen wurde.",
+    "saved": "Website-Liste gespeichert"
+  },
+  "role": {
+    "viewer": "Betrachter",
+    "operator": "Operator",
+    "admin": "Administrator"
+  },
+  "plugins": {
+    "title": "Erweiterungen",
+    "help": "Eine ausgeschaltete Erweiterung verschwindet aus dem Menü, ihre Daten werden nicht bereitgestellt.",
+    "not_found": "auf diesem Server nicht gefunden",
+    "saved": "Einstellung der Erweiterung gespeichert",
+    "saved_restart": "Gespeichert. Der Hintergrundprozess stoppt oder startet beim nächsten Neustart des Dienstes.",
+    "memory": {
+      "name": "Arbeitsspeicherüberwachung",
+      "desc": "Wer den Arbeitsspeicher belegt, Dienste, geplante Aufgaben, Speichermangel."
+    },
+    "mysql": {
+      "name": "MySQL-Überwachung",
+      "desc": "Laufende Abfragen, Sperrkonflikte, langsame Abfragen, Tabellen, Anmeldungen."
+    },
+    "server": {
+      "name": "Serverzustand",
+      "desc": "CPU, Datenträger, Dienste, Zustand der Websites und eigene Anfragen des Servers."
+    }
+  }
+}

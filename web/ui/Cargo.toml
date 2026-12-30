@@ -1,0 +1,46 @@
+[package]
+name = "serverperimeter-ui"
+version = "1.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# the paid modules, from ../../pro/ui
+pro = []
+
+[dependencies]
+futures-channel = "0.3"
+js-sys = "0.3"
+serde_json = { version = "1", features = ["preserve_order"] }
+wasm-bindgen = "=0.2.131"
+wasm-bindgen-futures = "0.4"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+    "AudioContext", "AudioContextState", "AudioDestinationNode", "AudioNode", "AudioParam", "AudioScheduledSourceNode",
+    "BaseAudioContext", "Blob", "BlobPropertyBag", "CanvasGradient", "CanvasRenderingContext2d", "Clipboard", "console",
+    "CssStyleDeclaration", "DataTransfer", "Document", "DocumentFragment", "DomRect", "DomRectList", "DomTokenList", "DragEvent",
+    "Element", "Event", "EventTarget", "File", "FileList", "FileReader", "FocusEvent", "FocusOptions", "FormData", "GainNode",
+    "Headers", "History", "HtmlAnchorElement", "HtmlButtonElement", "HtmlCanvasElement", "HtmlCollection", "HtmlDetailsElement",
+    "HtmlDocument", "HtmlElement", "HtmlFormElement", "HtmlInputElement", "HtmlLabelElement", "HtmlOptionElement",
+    "HtmlSelectElement", "HtmlTableCellElement", "HtmlTableElement", "HtmlTableRowElement", "HtmlTableSectionElement",
+    "HtmlTextAreaElement", "InputEvent", "IntersectionObserver", "IntersectionObserverEntry", "IntersectionObserverInit",
+    "KeyboardEvent", "Location", "MediaQueryList", "MessageEvent", "MouseEvent", "MouseEventInit", "MutationObserver",
+    "MutationObserverInit", "MutationRecord", "Navigator", "Node", "NodeList", "Notification", "NotificationOptions",
+    "NotificationPermission", "OscillatorNode", "OscillatorType", "Path2d", "PointerEvent", "Range", "RequestCredentials",
+    "RequestInit", "ResizeObserver", "Response", "ScrollBehavior", "ScrollIntoViewOptions", "ScrollLogicalPosition",
+    "ScrollToOptions", "Selection", "Storage", "SvgElement", "SvgGraphicsElement", "SvgsvgElement", "TextMetrics", "Touch",
+    "TouchEvent", "TouchList", "Url", "UrlSearchParams", "WebGl2RenderingContext", "WebGlBuffer", "WebglLoseContext", "WebGlProgram",
+    "WebGlShader", "WebGlTexture", "WebGlUniformLocation", "WebGlVertexArrayObject", "WebSocket", "WheelEvent", "Window",
+]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

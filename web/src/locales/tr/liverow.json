@@ -1,0 +1,346 @@
+{
+  "copy": "Kopyala",
+  "copied": "Metin kopyalandı",
+  "col": {
+    "ref": "Geldiği site",
+    "ref_tip": "İsteğin hangi siteden geldiği (Referer)",
+    "ref_note": "(yalnız site adı kaydedilir)",
+    "ref_none": "tarayıcı bildirmedi",
+    "ref_help": "geldiği sitenin adında geçen metin; -ref:- yalnız bildirilenler",
+    "score": "Puan",
+    "score_tip": "Şüphe puanı (0–100), seçili süredeki davranıştan. — : bu sürede şüpheli listesinde değil"
+  },
+  "samp": {
+    "line": "Örnekleniyor: gelen {x}/sn, gösterilen {y}/sn",
+    "why": "İstek çok yoğun; sunucuyu yormamak için bir bölümü listelenir. Üstteki sayaçlar tamdır. Listede bazı istekler ve flood işaretleri eksik olabilir."
+  },
+  "why": {
+    "chal": "Bekletildi: ziyaretçiye doğrulama sayfası gösterildi, istek siteye ulaşmadı.",
+    "chal_ok": "Siteye geçti: ziyaretçi doğrulama sayfasını daha önce geçmişti.",
+    "chal_other": "Kural IP, ağ, ülke ya da adres kuralları arasında bulunamadı; bot ya da User-Agent ayarından gelmiş ya da sonradan kaldırılmış olabilir.",
+    "rule": "Kural: {v}",
+    "by": "ekleyen {v}",
+    "ends": "bitiş: {v}",
+    "note": "not: {v}",
+    "rule_gone": "Kural artık listede yok: süresi dolmuş ya da kaldırılmış olabilir.",
+    "rules_loading": "Kurallar yükleniyor…",
+    "abuse_score": "Engellendi: AbuseIPDB bu adresin kötüye kullanım puanını {v}/100 olarak bildiriyor.",
+    "act_other": "Engellendi ({v}).",
+    "no_request": "Bağlantı, geçerli bir istek gelmeden kapandı.",
+    "pass_5xx": "Siteye geçti; hatayı ({st}) site ya da sunucu verdi, bir kural değil.",
+    "pass_403": "Siteye geçti; 403 yanıtını bir kural değil, sitenin kendisi verdi.",
+    "pass_bot_allowed": "Siteye geçti: doğrulanmış {bot}, Botlar ekranında izinli. Ona hiçbir kural uygulanmaz.",
+    "pass_wl": "Siteye geçti: adres izin listesinde. Ona hiçbir kural uygulanmaz.",
+    "pass_verified": "Siteye geçti: gerçekten {bot}, adresi doğrulandı.",
+    "pass": "Siteye geçti: hiçbir kurala takılmadı.",
+    "now_allowed": "Adres şu an izin listesinde; yeni istekleri geçer.",
+    "is_verified": "Bu, doğrulanmış {bot}.",
+    "is_fake": "{bot} olduğunu söylüyor ama adresi onun ağında değil: sahte.",
+    "score": "AbuseIPDB puanı {v}/100.",
+    "banned_later": "Adres şu an banlı; ban bu istekten sonra konmuş ya da bu istek için geçerli değildi.",
+    "act": {
+      "ban": "Engellendi: adres ya da ağı ban listesinde.",
+      "asn": "Engellendi: internet sağlayıcısı (ASN) yasaklı.",
+      "cc": "Engellendi: geldiği ülke yasaklı.",
+      "fp": "Engellendi: tarayıcı parmak izi yasaklı.",
+      "url": "Engellendi: istenen adres bir URL kuralına uyuyor.",
+      "abuse": "Engellendi: adres AbuseIPDB kara listesinde.",
+      "feed": "Engellendi: adres bir tehdit listesinde (Spamhaus, FireHOL gibi).",
+      "trap": "Engellendi: saldırganlar için kurulmuş bir tuzak adresi istedi.",
+      "lock": "Engellendi: genel mod kilitli, yalnız izinli adresler geçer.",
+      "rdns": "Engellendi: adresin ağ adı (rDNS) için engel kuralı var.",
+      "ua": "Engellendi: User-Agent metni bir kurala uyuyor.",
+      "uatp": "Yavaşlatılıp engellendi: User-Agent metni bir kurala uyuyor.",
+      "bot": "Engellendi: bu bot, Botlar ekranındaki ayarla engelli.",
+      "gfake": "Engellendi: Google olduğunu söylüyor ama adresi Google'a ait değil.",
+      "rl": "Engellendi: kısa sürede çok fazla istek gönderdi (hız sınırı)."
+    }
+  },
+  "quick": {
+    "d10m": "10 dk",
+    "d1h": "1 sa",
+    "d24h": "1 gün",
+    "label": "Hemen banla:",
+    "group": "{ip} adresini hemen banla",
+    "note": "canlı log, hızlı ban",
+    "done": "banlandı ({v})",
+    "count": {
+      "one": "bu kuraldan beri {v} istek kesildi",
+      "other": "bu kuraldan beri {v} istek kesildi"
+    },
+    "count_min": {
+      "one": "bu kuraldan beri en az {v} istek kesildi (akış örnekleniyor)",
+      "other": "bu kuraldan beri en az {v} istek kesildi (akış örnekleniyor)"
+    },
+    "undo": "Geri al",
+    "already": "{ip} için zaten bir kural vardı; geri alma sunulmuyor.",
+    "protected": "Korumalı adres: kural uygulanamaz.",
+    "exempt": "Bu adres izin listesinde ya da izinli bir bot: banın etkisi olmaz. Önce izni kaldırın.",
+    "bot_ask": "{ip} doğrulanmış bir arama botu. Yine de banlansın mı?",
+    "bot_warn": "Bu adres gerçekten {bot}. Banlarsanız siteleriniz onun arama sonuçlarından düşebilir.",
+    "bot_ok": "Yine de banla"
+  },
+  "bulk": {
+    "bots_skipped": {
+      "one": "Seçtikleriniz arasında {v} doğrulanmış arama botu var; atlanacak.",
+      "other": "Seçtikleriniz arasında {v} doğrulanmış arama botu var; atlanacak."
+    },
+    "bots_hit": {
+      "one": "Dikkat: {v} doğrulanmış arama botu da etkilenecek. Siteleriniz arama sonuçlarından düşebilir.",
+      "other": "Dikkat: {v} doğrulanmış arama botu da etkilenecek. Siteleriniz arama sonuçlarından düşebilir."
+    }
+  },
+  "sim": {
+    "menu": "Kuralı önizle…",
+    "title": "Bu kural ne keserdi?",
+    "body": "Kural son 60 dakikanın isteklerine uygulansaydı ne olacağı sayılır. Hiçbir şey değişmez.",
+    "target": "Kuralın hedefi",
+    "running": "Ölçülüyor…",
+    "failed": "Ölçülemedi: {err}",
+    "go": "Kural ekle…",
+    "would_stop": {
+      "one": "Son 60 dakikada {v} isteği daha keserdi.",
+      "other": "Son 60 dakikada {v} isteği daha keserdi."
+    },
+    "would_hold": {
+      "one": "Son 60 dakikada {v} istekten daha doğrulama isterdi.",
+      "other": "Son 60 dakikada {v} istekten daha doğrulama isterdi."
+    },
+    "already": {
+      "one": "{v} isteği başka kurallar zaten kesmiş.",
+      "other": "{v} isteği başka kurallar zaten kesmiş."
+    },
+    "allowed": {
+      "one": "{v} istek izin listesinden; onlara dokunmazdı.",
+      "other": "{v} istek izin listesinden; onlara dokunmazdı."
+    },
+    "bots": {
+      "one": "Dikkat: {v} istek doğrulanmış arama botlarındandı.",
+      "other": "Dikkat: {v} istek doğrulanmış arama botlarındandı."
+    },
+    "no_bots": "Doğrulanmış arama botu etkilenmezdi.",
+    "bulk": "Etkisini ölç",
+    "bulk_tip": "son 60 dakika, ilk {n} adres",
+    "step": "Ölçülüyor: {i} / {n}",
+    "part": "Yalnız ilk {n} adres ölçüldü (toplam {total})."
+  },
+  "emg": {
+    "button": "Acil…",
+    "tip": "Bir siteyi 15 dakika doğrulama sayfasının arkasına al",
+    "title": "Acil durum: site doğrulaması",
+    "site": "Site",
+    "pick": "Site seçin",
+    "what": "Bu siteye gelen herkes önce kısa bir doğrulama sayfası görür. Tarayıcı kontrolü kendisi yapar, sonra site açılır; ziyaretçinin bir şey yazması gerekmez. Basit saldırı programları bu sayfayı geçemez.",
+    "exempt": "Beklemeyenler: izin listesindeki adresler, doğrulanmış Google botları ve Botlar ekranında izin verdiğiniz doğrulanmış botlar.",
+    "risk": "Sayfayı geçemeyenler: izin vermediğiniz öteki arama botları, JavaScript'i kapalı tarayıcılar, ödeme bildirimleri, mobil uygulamalar ve siteye bağlanan başka programlar. Yalnız saldırı sırasında açın.",
+    "end": "15 dakika sonra kendiliğinden kapanır; daha önce de durdurabilirsiniz. www ile başlayan ad ayrı bir sitedir.",
+    "start": "15 dakika aç",
+    "on": "doğrulama sayfası açık",
+    "left": "kalan {v}",
+    "no_end": "siz durdurana kadar",
+    "stop": "Durdur",
+    "stopped": "{host}: doğrulama sayfası kapatıldı",
+    "note": "acil durum doğrulaması",
+    "all_on": "Görülen bütün sitelerde doğrulama zaten açık.",
+    "no_site": "Henüz hiçbir siteye istek görülmedi."
+  },
+  "keys": {
+    "title": "Klavye kısayolları",
+    "space": "Boşluk",
+    "region": "Canlı log. Ok tuşlarıyla satır seçin, ? ile kısayolları görün.",
+    "move": "Satır seç",
+    "page": "10 satır atla",
+    "open": "Seçili satırın ayrıntısı",
+    "ban": "Seçili IP için ban penceresi",
+    "allow": "Seçili IP’yi izin listesine ekle (sorar)",
+    "pause": "Akışı durdur ya da sürdür",
+    "search": "Arama kutusuna git",
+    "clear": "Seçimi bırak, akışa dön",
+    "help": "Bu liste",
+    "no_row": "Önce ok tuşlarıyla bir satır seçin.",
+    "held": "satır seçili, liste bekliyor (Esc: sürdür)"
+  },
+  "view": {
+    "label": "Görünüm",
+    "all": "Hepsi",
+    "all_tip": "Kendi sütunlarınız ve süzgeçleriniz",
+    "attack": "Saldırı",
+    "attack_tip": "Yalnız engellenen, doğrulamada bekleyen, sahte bot ya da şüpheli istekler",
+    "error": "Hata",
+    "error_tip": "Siteye ulaşıp hatayla biten istekler",
+    "bot": "Bot",
+    "bot_tip": "Bot olduğunu söyleyen istekler",
+    "perf": "Performans",
+    "perf_tip": "Siteye ulaşan istekler, en yavaşı üstte",
+    "no_query": "Saldırı görünümünün koşulu sorguyla yazılamaz; izleme kuralına yalnız sorgu ve süzgeçler eklendi."
+  },
+  "fold": {
+    "label": "Dosyaları katla",
+    "tip": "Sorunsuz gelen resim, stil, betik ve yazı tipi isteklerini aynı IP’nin sayfa satırında tek sayıya indir",
+    "row": {
+      "one": "{v} dosya",
+      "other": "{v} dosya"
+    },
+    "row_tip": {
+      "one": "{v} resim, stil, betik ya da yazı tipi daha ({size})",
+      "other": "{v} resim, stil, betik ya da yazı tipi daha ({size})"
+    },
+    "info": {
+      "one": "{v} dosya katlandı",
+      "other": "{v} dosya katlandı"
+    }
+  },
+  "card": {
+    "country": "Ülke",
+    "network": "Ağ",
+    "score": "Şüphe puanı",
+    "note": "Not",
+    "no_score": "bu sürede hesaplanmadı",
+    "recent": {
+      "one": "Tarayıcının belleğinde {v} istek",
+      "other": "Tarayıcının belleğinde {v} istek"
+    }
+  },
+  "side": {
+    "title": "İkinci log",
+    "open": "İkinci log aç…",
+    "menu_ip": "Bu IP’yi yanda izle",
+    "menu_host": "Bu siteyi yanda izle",
+    "label": "İzlenecek IP ya da site",
+    "ph": "IP ya da site",
+    "follow": "İzle",
+    "beside": "yanda izle",
+    "close": "İkinci logu kapat",
+    "pick": "Bir IP ya da site yazın. Buradaki liste süzgeçlerden etkilenmez.",
+    "info": {
+      "one": "{v} istek · son {last} · en yeni {shown} satır, yeniden eskiye",
+      "other": "{v} istek · son {last} · en yeni {shown} satır, yeniden eskiye"
+    },
+    "empty": "Bellekte istek yok; gelince burada görünür.",
+    "none_yet": "{v}: henüz istek görülmedi"
+  },
+  "pin": {
+    "title": "Sabitlenen IP’ler",
+    "on": "Üste sabitle",
+    "off": "Sabitlemeyi kaldır",
+    "max": "En çok {n} IP sabitlenebilir.",
+    "info": {
+      "one": "{v} istek · son {last}",
+      "other": "{v} istek · son {last}"
+    }
+  },
+  "mark": {
+    "menu": "Kayıt ve tekrar",
+    "title": "Kayıtlar",
+    "period": "Seçili süre",
+    "name": "Kaydın adı",
+    "unnamed": "Adsız kayıt",
+    "start": "Kaydı başlat",
+    "stop": "Bitir",
+    "started": "Kayıt başladı",
+    "stopped": "Kayıt bitti: {name}",
+    "deleted": "Kayıt silindi",
+    "running": "Kayıt sürüyor · {v}",
+    "running_tip": "{name}: bitirmek için tıklayın",
+    "running_ro": "{name}: kayıt sürüyor",
+    "note": "Kayıt yalnız bir zaman aralığıdır. İstekler sunucunun günlük dosyalarından okunur ve o dosyalar silinene kadar oynatılabilir.",
+    "none": "Henüz kayıt yok.",
+    "now": "sürüyor",
+    "play": "Oynat",
+    "gone": "Günlük dosyaları silinmiş; oynatılamaz.",
+    "cut": "baş kısmının günlüğü silinmiş",
+    "failed": "Kayıtlar kullanılamıyor: {err}",
+    "empty": "Bu aralıkta istek yok: {v}",
+    "del_ask": "Kayıt silinsin mi?",
+    "del_body": "Yalnız işaretlenen aralık silinir; sunucu günlükleri kalır."
+  },
+  "more": {
+    "label": "Diğer",
+    "filters": "Süzgeçler",
+    "filters_n": "Süzgeçler ({n})",
+    "top": "Özet ve tablolar",
+    "top_tip": "Logun üstündeki grafik ve tabloları göster ya da gizle; gizliyken sunucuya soru sormazlar",
+    "comfy": "Geniş satırlar"
+  },
+  "tv": {
+    "title": "Büyük ekran görünümü",
+    "close": "Büyük ekran görünümünü kapat"
+  },
+  "inc": {
+    "menu": "Olay özeti…",
+    "title": "Olay özeti",
+    "note": "Ekrandaki süzgeç ve yukarıda seçili süre için hazırlandı. Göndermeden önce okuyun, gerekirse düzeltin.",
+    "from_log": "Sunucu günlüğünden tamamla",
+    "from_log_tip": "en çok 5.000 istek; o satırlarda bot doğrulaması yoktur",
+    "reading": "Günlük okunuyor…",
+    "log_done": "Metin sunucu günlüğüyle yenilendi.",
+    "log_failed": "Günlük okunamadı: {err}",
+    "head": "OLAY ÖZETİ",
+    "time": "Süre",
+    "filter": "Süzgeç",
+    "no_filter": "yok",
+    "empty": "Bu süre ve süzgeçle eşleşen istek yok.",
+    "based": "Dayanak",
+    "based_mem": {
+      "one": "tarayıcı belleğindeki {v} istek ({a} – {b})",
+      "other": "tarayıcı belleğindeki {v} istek ({a} – {b})"
+    },
+    "based_log": {
+      "one": "sunucu günlüğündeki {v} istek ({a} – {b})",
+      "other": "sunucu günlüğündeki {v} istek ({a} – {b})"
+    },
+    "partial": "Sürenin tamamı kapsanmıyor; sayılar en az değerlerdir.",
+    "what": "Ne oldu",
+    "reached": "Siteye ulaşan",
+    "held": "Doğrulama sayfasında kalan",
+    "stopped": "Engellenen",
+    "errors": "Sunucu hatası (5xx)",
+    "sent": "Gönderilen veri",
+    "acts": "Durduran kurallar",
+    "signs": "Şüpheli işaretler",
+    "sources": "Nereden geldi",
+    "countries": "Ülke",
+    "networks": "Ağ (ASN)",
+    "targets": "Neyi hedefledi",
+    "sites": "Site",
+    "pages": "Sayfa",
+    "measures": "Alınan önlemler",
+    "no_measures": "Bu sürede eklenip hâlâ duran kural yok. (Kaldırılmış ya da süresi dolmuş kurallar burada görünmez.)",
+    "m_deny": "engelle",
+    "m_chal": "doğrulama iste",
+    "more_rules": {
+      "one": "ve {v} kural daha",
+      "other": "ve {v} kural daha"
+    }
+  },
+  "mail": {
+    "menu": "Sağlayıcıya şikâyet taslağı…",
+    "title": "Şikâyet taslağı: {ip}",
+    "note": "Metin İngilizcedir, çünkü sağlayıcıların çoğu İngilizce şikâyetleri işler. Panel bu metni göndermez; kopyalayıp e-postayla siz gönderirsiniz.",
+    "check": "Göndermeden önce denetleyin: satırlar gerçekten şikâyet konusu mu, adreslerde müşteri bilgisi (e-posta, jeton) var mı, boş bırakılan yerler doldu mu?",
+    "looking": "Sağlayıcının şikâyet adresi aranıyor…",
+    "found": "Şikâyet adresi kayıt kurumundan alındı: {v}",
+    "not_found": "Kayıtta şikâyet adresi yok; boş bırakıldı, sağlayıcının sitesinden bulun.",
+    "failed": "Şikâyet adresi alınamadı ({err}); boş bırakıldı.",
+    "blank": "[please fill in]",
+    "to": "To",
+    "subject": "Subject",
+    "subject_v": "Abuse report: unwanted requests from {ip}",
+    "hello": "Hello,",
+    "intro": "We are receiving unwanted requests to our web server from {ip}{net}, an address in your network.",
+    "seen": "We recorded at least {n} requests between {a} and {b} (UTC).",
+    "signs": "Observed: {v}.",
+    "describe": "What happened: [please describe]",
+    "lines": "Log excerpt (time in UTC, source address, request, status, user agent):",
+    "no_lines": "[no log lines were found; please add evidence]",
+    "ask": "Please look into this and stop the activity. We can provide further log data on request.",
+    "bye": "Regards,",
+    "sus": {
+      "scan": "requests for files that attackers look for",
+      "injection": "attempts to inject code or queries",
+      "empty_ua": "requests without a user agent",
+      "tool": "automated tools",
+      "other": "suspicious requests"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "admin_only": "Bu ayarları yalnız yönetici değiştirebilir.",
+  "setup_link": "Kurulum denetimini aç",
+  "look": {
+    "title": "Görünüm, dil ve saat",
+    "my_lang": "Dilim",
+    "my_theme": "Temam",
+    "personal": "Dil ve tema bu tarayıcıya özeldir; hemen uygulanır.",
+    "tz": "Panel saat dilimi",
+    "tz_hint": "Bütün saatler bu dilimde gösterilir. Günlük özetler sunucunun diliminde ({tz}) gruplanır.",
+    "server_lang": "Bildirim dili",
+    "server_lang_hint": "Telegram, webhook ve e-posta metinlerinin dili.",
+    "brand": "Ürün adı",
+    "saved": "Ayarlar kaydedildi"
+  },
+  "sites": {
+    "title": "Siteler",
+    "cpanel": { "one": "Siteler cPanel'den okunuyor: {n} alan adı. Elle liste tutmanız gerekmez.", "other": "Siteler cPanel'den okunuyor: {n} alan adı. Elle liste tutmanız gerekmez." },
+    "label": "Alan adları (her satıra bir tane)",
+    "hint": "Boş bırakırsanız siteler web sunucusunun sanal konaklarından, bunlar okunamıyorsa son {days} günün trafiğinden bulunur. Liste doluysa yalnız yazdığınız adlar gösterilir. www yazmanız gerekmez; bütün alt alan adları için *.example.com yazın.",
+    "from_settings": { "one": "Yazdığınız {n} alan adı kullanılıyor.", "other": "Yazdığınız {n} alan adı kullanılıyor." },
+    "from_web": { "one": "Web sunucusunun yapılandırmasında {n} site bulundu.", "other": "Web sunucusunun yapılandırmasında {n} site bulundu." },
+    "from_traffic": { "one": "Trafikten {n} site bulundu.", "other": "Trafikten {n} site bulundu." },
+    "names": "Bilinen siteler",
+    "limits": "cPanel olmadan hesaplar bilinmez, hesap başına kaynak kullanımı gösterilmez. WordPress algılama ve klasöre IndexNow anahtarı yazma, yalnız klasörü web sunucusunun yapılandırmasından okunan sitelerde çalışır.",
+    "saved": "Site listesi kaydedildi"
+  },
+  "role": { "viewer": "İzleyici", "operator": "Operatör", "admin": "Yönetici" },
+  "plugins": {
+    "title": "Eklentiler",
+    "help": "Kapalı eklentinin ekranı menüden kalkar ve verisi sunulmaz.",
+    "not_found": "bu sunucuda bulunamadı",
+    "saved": "Eklenti ayarı kaydedildi",
+    "saved_restart": "Kaydedildi. Arka plan işi servis yeniden başlayınca durur ya da başlar.",
+    "memory": { "name": "Bellek izleme", "desc": "Belleği kim kullanıyor, servisler, zamanlanmış işler, bellek tükenmesi." },
+    "mysql": { "name": "MySQL izleme", "desc": "Canlı sorgular, kilitler, yavaş sorgular, tablolar, girişler." },
+    "server": { "name": "Sunucu durumu", "desc": "İşlemci, disk, servisler, site sağlığı ve sunucunun kendi istekleri." }
+  }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<httpServerConfig>
+  <loadApacheConf>0</loadApacheConf>
+  <useIpInProxyHeader>0</useIpInProxyHeader>
+  <listenerList>
+    <listener><name>http</name><address>*:80</address><secure>0</secure>
+      <vhostMapList><vhostMap><vhost>shop</vhost><domain>shop.example, www.shop.example</domain></vhostMap></vhostMapList></listener>
+    <listener><name>https</name><address>*:443</address><secure>1</secure><keyFile>/etc/ls/d.key</keyFile><certFile>/etc/ls/d.crt</certFile>
+      <vhostMapList><vhostMap><vhost>shop</vhost><domain>shop.example</domain></vhostMap></vhostMapList></listener>
+  </listenerList>
+  <virtualHostList>
+    <virtualHost><name>shop</name><vhRoot>/home/shop/</vhRoot><configFile>$SERVER_ROOT/conf/$VH_NAME.xml</configFile></virtualHost>
+  </virtualHostList>
+</httpServerConfig>

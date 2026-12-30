@@ -1,0 +1,9 @@
+/* ---------- sunucu sekmeleri: bellek (mb-), mysql (y-) ---------- */
+
+/* Canlı sorgu metni: tek satır; tıklanınca tamamı açılır (.open) */
+.y-sql.y-one { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.y-sql.y-one.open { white-space: normal !important; }
+
+/* Bellek geçmişi: olaylar eğrilerin altındaki şeritte kısa işaretler */
+.mb-chart line.mb-mk { stroke-width: 2.5; }
+.mb-chart line.mb-mk:hover { stroke-width: 5; }

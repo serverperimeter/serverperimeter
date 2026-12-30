@@ -1,0 +1,36 @@
+/* Ayarlar · yedekleme */
+.bk-wide { grid-column: 1 / -1; }
+.bk-p { margin: 0 0 10px; color: var(--fg2); font-size: var(--t-sm); line-height: 1.45; }
+.bk-list { list-style: none; margin: 0 0 10px; padding: 0; font-size: var(--t-sm); }
+.bk-list li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid var(--line); }
+.bk-list li:first-child { border-top: 0; }
+.bk-list li > :first-child { min-width: 0; }
+.bk-res { max-width: 560px; }
+.bk-res li > :last-child { color: var(--fg2); text-align: right; }
+#bk-dl .hint, #bk-what + .hint { margin: 0 0 10px; }
+#bk-unlisted, #bk-autoh { margin: 0 0 10px; overflow-wrap: anywhere; }
+.bk-chk { white-space: normal; align-items: flex-start; }
+.bk-chk input { margin-top: 3px; }
+.bk-ind { padding-left: 20px; }
+.bk-lbl { display: block; margin-bottom: 4px; color: var(--fg2); font-size: var(--t-sm); overflow-wrap: anywhere; }
+.bk-file { flex: 1 1 220px; max-width: 420px; }
+.bk-host { width: min(420px, 100%); }
+.bk-h { margin: 0 0 8px; font-size: var(--t-md); font-weight: 600; }
+.bk-h:focus { outline: none; }
+.bk-steps { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 14px; padding: 0 0 10px; list-style: none; counter-reset: bk; border-bottom: 1px solid var(--line); color: var(--mut); font-size: var(--t-sm); }
+.bk-steps li { counter-increment: bk; }
+.bk-steps li::before { content: counter(bk) ". "; }
+.bk-steps li.on { color: var(--fg); font-weight: 600; }
+.bk-steps li.done { color: var(--ok-t); }
+.bk-warns { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--chal); border-radius: 0 var(--rs) var(--rs) 0; background: var(--chal-w); font-size: var(--t-sm); overflow-wrap: anywhere; }
+.bk-warns ul { margin: 4px 0 0; padding-left: 18px; }
+.bk-warns li { margin: 2px 0; }
+.bk-tbl { max-width: 720px; }
+.bk-tbl th:not(:first-child) { width: 17%; }
+.tab .bk-tbl th, .tab .bk-tbl td:first-child { white-space: normal; overflow-wrap: anywhere; vertical-align: bottom; }
+.bk-fs { margin: 0 0 12px; padding: 0; border: 0; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 2px 18px; }
+.bk-fs legend { padding: 0 0 4px; color: var(--mut); font-size: var(--t-sm); }
+.bk-opt { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; font-size: var(--t-sm); cursor: pointer; }
+.bk-opt input { margin: 3px 0 0; accent-color: var(--acc); flex: none; }
+.bk-foot { margin-top: 14px; }
+.bk-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
