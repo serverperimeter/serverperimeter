@@ -1,0 +1,11 @@
+<acl>
+    <page-services-serverperimeter>
+        <name>Services: ServerPerimeter</name>
+        <patterns>
+            <pattern>ui/serverperimeter/*</pattern>
+            <pattern>api/serverperimeter/*</pattern>
+            <pattern>ui/diagnostics/log/core/serverperimeter/*</pattern>
+            <pattern>api/diagnostics/log/core/serverperimeter/*</pattern>
+        </patterns>
+    </page-services-serverperimeter>
+</acl>

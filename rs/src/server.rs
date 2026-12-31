@@ -16,6 +16,7 @@ use std::time::{Duration, Instant};
 const KEEP: Duration = Duration::from_secs(5);
 const PATIENCE: Duration = Duration::from_secs(1);
 const NAMES: [&str; 8] = ["load", "cpu", "mem", "disk", "mysql", "opensearch", "redis", "haproxy"];
+#[cfg(not(target_os = "freebsd"))]
 const REAL_FS: [&str; 9] = ["ext2", "ext3", "ext4", "xfs", "btrfs", "zfs", "f2fs", "jfs", "reiserfs"];
 const REDIS_CONFS: [&str; 2] = ["/etc/redis.conf", "/etc/redis/redis.conf"];
 const OPENSEARCH: &str = "localhost:9200";
@@ -57,11 +58,16 @@ fn short(s: &str) -> String {
 }
 
 fn load() -> Answer {
-    let s = std::fs::read_to_string("/proc/loadavg").map_err(|e| e.to_string())?;
-    Ok(json!(s.split_whitespace().take(3).filter_map(|x| x.parse::<f64>().ok()).collect::<Vec<_>>()))
+    let mut v = [0f64; 3];
+    // SAFETY: `v` has room for the three values asked for.
+    if unsafe { libc::getloadavg(v.as_mut_ptr(), 3) } != 3 {
+        return Err("getloadavg".into());
+    }
+    Ok(json!(v.map(|x| (x * 100.0).round() / 100.0)))
 }
 
 /// (all ticks, idle ticks) since boot
+#[cfg(not(target_os = "freebsd"))]
 fn cpu_ticks() -> Result<(u64, u64), String> {
     let s = std::fs::read_to_string("/proc/stat").map_err(|e| e.to_string())?;
     let p: Vec<u64> = s.lines().next().unwrap_or("").split_whitespace().skip(1).filter_map(|x| x.parse().ok()).collect();
@@ -71,6 +77,14 @@ fn cpu_ticks() -> Result<(u64, u64), String> {
     Ok((p.iter().take(8).sum(), p[3] + p.get(4).copied().unwrap_or(0)))
 }
 
+/// (all ticks, idle ticks) since boot
+#[cfg(target_os = "freebsd")]
+fn cpu_ticks() -> Result<(u64, u64), String> {
+    let p = crate::bsd::numbers("kern.cp_time")?;
+    Ok((p.iter().sum(), *p.last().ok_or("kern.cp_time")?))
+}
+
+#[cfg(not(target_os = "freebsd"))]
 fn memory() -> Answer {
     let s = std::fs::read_to_string("/proc/meminfo").map_err(|e| e.to_string())?;
     let mb: HashMap<&str, u64> = s.lines().filter_map(|l| l.split_once(':')).filter_map(|(k, v)| Some((k, v.split_whitespace().next()?.parse::<u64>().ok()? / 1024))).collect();
@@ -81,6 +95,21 @@ fn memory() -> Answer {
     Ok(json!({"mem": {"total": total, "used": total.saturating_sub(avail), "avail": avail}, "swap": {"total": st, "used": st.saturating_sub(sf)}}))
 }
 
+#[cfg(target_os = "freebsd")]
+fn memory() -> Answer {
+    use crate::bsd::number;
+    const MB: u64 = 1 << 20;
+    let pages = |k: &str| number(&format!("vm.stats.vm.v_{k}_count"));
+    // the file cache of ZFS is given back when a program needs the memory
+    let cache = number("kstat.zfs.misc.arcstats.size").unwrap_or(0);
+    let total = number("hw.physmem")?;
+    let avail = ((pages("free")? + pages("inactive")? + pages("laundry").unwrap_or(0)) * number("vm.stats.vm.v_page_size")? + cache).min(total);
+    let swap = run(&["swapinfo", "-k"], &[])?;
+    let sum = |col: usize| swap.lines().skip(1).filter(|l| l.starts_with('/')).filter_map(|l| l.split_whitespace().nth(col)?.parse::<u64>().ok()).sum::<u64>() / 1024;
+    Ok(json!({"mem": {"total": total / MB, "used": (total - avail) / MB, "avail": avail / MB}, "swap": {"total": sum(1), "used": sum(2)}}))
+}
+
+#[cfg(not(target_os = "freebsd"))]
 fn disks() -> Answer {
     let mounts = std::fs::read_to_string("/proc/mounts").map_err(|e| e.to_string())?;
     let mut seen = HashSet::new();
@@ -107,6 +136,24 @@ fn disks() -> Answer {
     }
     out.sort_by(|a, b| a.0.cmp(&b.0));
     Ok(Value::Array(out.into_iter().map(|x| x.1).collect()))
+}
+
+/// The file systems of one ZFS pool share its space: the pool is shown once.
+#[cfg(target_os = "freebsd")]
+fn disks() -> Answer {
+    let mut seen = HashSet::new();
+    let gb = |kb: f64| one(kb / 1024.0 / 1024.0);
+    let out: Vec<Value> = run(&["df", "-k", "-t", "ufs,zfs"], &[])?
+        .lines()
+        .skip(1)
+        .filter_map(|l| {
+            let p: Vec<&str> = l.split_whitespace().collect();
+            let (used, free) = (p.get(2)?.parse::<f64>().ok()?, p.get(3)?.parse::<f64>().ok()?);
+            (used + free > 0.0 && seen.insert(p[0].split('/').next()?.to_string() + if p[0].starts_with('/') { p[0] } else { "" }))
+                .then(|| json!({"mount": p[5..].join(" "), "used_pct": one(used * 100.0 / (used + free)), "size_gb": gb(used + free), "free_gb": gb(free)}))
+        })
+        .collect();
+    Ok(out.into())
 }
 
 /// The home directory of the user this program runs as: the command-line clients read their credentials there.

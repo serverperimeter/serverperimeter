@@ -1,0 +1,10 @@
+name: "os-serverperimeter"
+version: "@VERSION@"
+origin: "opnsense/os-serverperimeter"
+comment: "Control panel for the visitors of HAProxy"
+maintainer: "support@serverperimeter.com"
+www: "https://serverperimeter.com/"
+prefix: "/usr/local"
+categories: ["net"]
+desc: "ServerPerimeter reads the request log of HAProxy as it is written, shows which sites are in trouble and who is causing it, and writes your decision (block, browser check, allow) to HAProxy within seconds."
+deps: { "os-haproxy": { origin: "opnsense/os-haproxy", version: "5.0" } }

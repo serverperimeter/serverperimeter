@@ -1,6 +1,8 @@
 # Challenge verification and trap links (/__hpm/*): the panel answers on the loopback interface only.
 backend be_hpm
     mode http
+    timeout connect 5s
+    timeout server 30s
     server hpm 127.0.0.1:@CHALLENGE_PORT@
 
 # Counters. st_ip belongs to the general rate limit; the panel rewrites it between the markers.

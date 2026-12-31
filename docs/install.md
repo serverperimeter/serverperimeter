@@ -303,6 +303,7 @@ systemctl restart serverperimeter
 | `data_dir` | `/var/lib/serverperimeter` |
 | `server_ip` | `auto`: the address used for outgoing connections. Never blocked |
 | `protected_asns` | `AS13335` (Cloudflare). Networks that can never be blocked as a whole; add your hosting provider |
+| `log_listen` | Empty. An address such as `127.0.0.1:5514`: the panel receives HAProxy's log there itself and writes `log_file`, for systems without rsyslog |
 | `log_file`, `map_dir`, `haproxy_cfg`, `haproxy_cfg_dir`, `haproxy_certs`, `geoip_map`, `asn_map`, `asn_names`, `cloudflare_ips`, `cpanel_domains`, `listen_host`, `challenge_port`, `db_path` | Not written; built-in values are used |
 
 An environment variable in the service unit wins over the file; `config show` tells where each value comes from.

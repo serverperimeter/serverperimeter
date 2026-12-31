@@ -6,7 +6,7 @@
     no log
     log @SYSLOG@ local0 info
     no option dontlognull
-    log-format "%[var(txn.cip)] %[var(txn.cc)] %[var(txn.via)] %[var(txn.asn)] [%tr] %ft %ST %B %Ta \"%HM %[var(txn.host)]%HU\" \"%[var(txn.ua)]\" %[var(txn.fp)] %[var(txn.act)] \"%[var(txn.al)]\" %ci %[var(txn.ref)]"
+    log-format "%[var(txn.cip)] %[var(txn.cc)] %[var(txn.via)] %[var(txn.asn)] [@TIME@] %ft %ST %B %Ta \"%HM %[var(txn.host)]%HU\" \"%[var(txn.ua)]\" %[var(txn.fp)] %[var(txn.act)] \"%[var(txn.al)]\" %ci %[var(txn.ref)]"
 
     # ---------- 2. Who is the visitor ----------
     # txn.cip: real visitor IP. Only Cloudflare addresses are trusted to name another IP (CF-Connecting-IP); if

@@ -15,6 +15,8 @@ mod bots;
 mod cache;
 mod cert;
 mod certsync;
+#[cfg(target_os = "freebsd")]
+mod bsd;
 mod cfgfile;
 mod challenge;
 mod charts;
@@ -43,6 +45,7 @@ mod livecount;
 mod liveq;
 mod livescan;
 mod lock;
+mod logrecv;
 mod logsetup;
 mod message;
 mod minutes;
@@ -405,7 +408,7 @@ fn order_public(app: &App) -> Result<serde_json::Value, String> {
 /// starts when the reload failed and the previous file came back.
 fn cfg_change(app: &App, change: impl Fn(&str) -> Result<String, String>, rolled_back: &str) -> Result<bool, String> {
     for _ in 0..4 {
-        let old = std::fs::read_to_string(app.cfg.get("haproxy_cfg")).map_err(|e| format!("haproxy.cfg okunamadı: {e}"))?;
+        let old = cfgfile::read(app.cfg.get("haproxy_cfg")).map_err(|e| format!("haproxy.cfg okunamadı: {e}"))?;
         let new = change(&old)?;
         if new == old {
             return Ok(false);
@@ -680,7 +683,7 @@ async fn api_ratelimit(State(app): State<Arc<App>>, req: Request) -> Response<Bo
     }
     let limit = ratelimit::Limit::stored(&app.db);
     let mut v = limit.json();
-    v["applied"] = std::fs::read_to_string(app.cfg.get("haproxy_cfg")).is_ok_and(|t| limit.render(&t, &rl_exempt_map(&app)).is_ok_and(|n| n == t)).into();
+    v["applied"] = cfgfile::read(app.cfg.get("haproxy_cfg")).is_ok_and(|t| limit.render(&t, &rl_exempt_map(&app)).is_ok_and(|n| n == t)).into();
     auth::json(axum::http::StatusCode::OK, &v)
 }
 
@@ -728,7 +731,7 @@ async fn api_ratelimit_set(State(app): State<Arc<App>>, req: Request) -> Respons
         }
         let mut v = new.json();
         v["ok"] = true.into();
-        v["applied"] = std::fs::read_to_string(app.cfg.get("haproxy_cfg")).is_ok_and(|t| new.render(&t, &map).is_ok_and(|n| n == t)).into();
+        v["applied"] = cfgfile::read(app.cfg.get("haproxy_cfg")).is_ok_and(|t| new.render(&t, &map).is_ok_and(|n| n == t)).into();
         (StatusCode::OK, v)
     })
     .await;
@@ -1162,6 +1165,7 @@ async fn main() {
         .unwrap_or(-1);
     let log = Arc::new(collector::Collector::new(collector::own_addresses(cfg.get("server_ip")), flushed));
     {
+        logrecv::start(cfg.get("log_listen"), cfg.get("log_file")).unwrap_or_else(|e| die(format!("log_listen {}: {e}", cfg.get("log_listen"))));
         let (log, path) = (log.clone(), cfg.get("log_file").to_string());
         std::thread::Builder::new().name("gw-log".into()).spawn(move || log.run(path)).unwrap_or_else(|e| die(e));
     }

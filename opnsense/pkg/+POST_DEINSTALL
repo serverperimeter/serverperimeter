@@ -1,0 +1,3 @@
+/usr/local/etc/rc.configure_plugins POST_DEINSTALL
+/usr/local/etc/rc.d/configd restart
+exit 0

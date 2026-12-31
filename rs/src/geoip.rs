@@ -378,11 +378,7 @@ async fn fetch_both() -> Result<(File, File), String> {
 /// HAProxy reads the files when it starts.
 fn reload(cfg: &Config) -> Result<(), String> {
     crate::snippet::check(cfg, "/", cfg.get("haproxy_cfg")).map_err(|e| format!("the new files are in place, but HAProxy was not reloaded; its configuration is not valid:\n{e}"))?;
-    match std::process::Command::new("systemctl").args(["reload", "haproxy"]).status() {
-        Ok(s) if s.success() => Ok(()),
-        Ok(s) => Err(format!("systemctl reload haproxy: {s}")),
-        Err(e) => Err(format!("systemctl: {e}")),
-    }
+    crate::cfgfile::reload_haproxy()
 }
 
 fn update(cfg: &Config, and_reload: bool) -> Result<(), String> {

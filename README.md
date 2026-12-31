@@ -56,6 +56,7 @@ tar -xzf release/serverperimeter-*.tar.gz && cd serverperimeter-*/
 | [docs/user-guide.md](docs/user-guide.md) | Using the panel |
 | [docs/kullanim-kilavuzu.md](docs/kullanim-kilavuzu.md) | Using the panel, in Turkish |
 | [docs/install.md](docs/install.md) | Installing, connecting HAProxy, upgrading, removing |
+| [docs/opnsense.md](docs/opnsense.md) | The package for OPNsense |
 | [docs/mcp.md](docs/mcp.md) | Connecting AI agents |
 | [docs/haproxy-compat.md](docs/haproxy-compat.md) | Tested HAProxy versions |
 

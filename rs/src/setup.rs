@@ -226,6 +226,9 @@ pub fn service_unit() -> Option<String> {
 
 /// What the administrator runs after a change.
 fn restart_command() -> String {
+    if cfg!(target_os = "freebsd") {
+        return "configctl serverperimeter restart".into();
+    }
     format!("systemctl restart {}", service_unit().unwrap_or_else(|| "serverperimeter".into()))
 }
 

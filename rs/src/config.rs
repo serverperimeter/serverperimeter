@@ -4,26 +4,32 @@ use serde_json::Value;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-pub const DEFAULT_FILE: &str = "/etc/serverperimeter/config.json";
+pub const DEFAULT_FILE: &str = on("/etc/serverperimeter/config.json", "/usr/local/etc/serverperimeter/config.json");
+
+/// The default on Linux, and the one on OPNsense (FreeBSD).
+const fn on(linux: &'static str, opnsense: &'static str) -> &'static str {
+    if cfg!(target_os = "freebsd") { opnsense } else { linux }
+}
 
 /// key, environment variable, default
 const SPEC: &[(&str, &str, &str)] = &[
-    ("stats_socket", "SP_STATS_SOCK", "/var/lib/haproxy/stats"),
-    ("log_file", "SP_LOG_FILE", "/var/log/haproxy.log"),
-    ("map_dir", "SP_MAP_DIR", "/etc/haproxy/hpm"),
-    ("geoip_map", "SP_GEOIP_MAP", "/etc/haproxy/geoip.map"),
-    ("asn_map", "SP_ASN_MAP", "/etc/haproxy/asn.map"),
-    ("asn_names", "SP_ASN_NAMES", "/etc/haproxy/asn_names.tsv"),
-    ("cloudflare_ips", "SP_CF_FILE", "/etc/haproxy/cf_ips.txt"),
-    ("haproxy_cfg", "SP_HAPROXY_CFG", "/etc/haproxy/haproxy.cfg"),
-    ("haproxy_cfg_dir", "SP_HAPROXY_CFG_DIR", "/etc/haproxy/conf.d"),
-    ("haproxy_certs", "SP_HAPROXY_CERTS", "/etc/haproxy/certs"),
+    ("stats_socket", "SP_STATS_SOCK", on("/var/lib/haproxy/stats", "/var/run/haproxy.socket")),
+    ("log_file", "SP_LOG_FILE", on("/var/log/haproxy.log", "/var/db/serverperimeter/requests.log")),
+    ("log_listen", "SP_LOG_LISTEN", on("", "127.0.0.1:5514")),
+    ("map_dir", "SP_MAP_DIR", on("/etc/haproxy/hpm", "/usr/local/etc/serverperimeter/maps")),
+    ("geoip_map", "SP_GEOIP_MAP", on("/etc/haproxy/geoip.map", "/usr/local/etc/serverperimeter/geoip.map")),
+    ("asn_map", "SP_ASN_MAP", on("/etc/haproxy/asn.map", "/usr/local/etc/serverperimeter/asn.map")),
+    ("asn_names", "SP_ASN_NAMES", on("/etc/haproxy/asn_names.tsv", "/usr/local/etc/serverperimeter/asn_names.tsv")),
+    ("cloudflare_ips", "SP_CF_FILE", on("/etc/haproxy/cf_ips.txt", "/usr/local/etc/serverperimeter/cf_ips.txt")),
+    ("haproxy_cfg", "SP_HAPROXY_CFG", on("/etc/haproxy/haproxy.cfg", "/usr/local/etc/haproxy.conf")),
+    ("haproxy_cfg_dir", "SP_HAPROXY_CFG_DIR", on("/etc/haproxy/conf.d", "/usr/local/etc/haproxy.d")),
+    ("haproxy_certs", "SP_HAPROXY_CERTS", on("/etc/haproxy/certs", "/usr/local/etc/serverperimeter/certs")),
     ("cpanel_domains", "SP_CPANEL_DOMAINS", "/etc/userdatadomains"),
     ("cert", "SP_CERT", "auto"),
     ("listen_host", "SP_HOST", "0.0.0.0"),
     ("listen_port", "SP_PORT", "6969"),
     ("challenge_port", "SP_CHALLENGE_PORT", "6970"),
-    ("data_dir", "SP_DATA_DIR", ""),
+    ("data_dir", "SP_DATA_DIR", on("", "/var/db/serverperimeter")),
     ("db_path", "SP_DB", ""),
     ("server_ip", "SP_SERVER_IP", "auto"),
     ("protected_asns", "SP_PROTECTED_ASNS", "AS13335"),
@@ -64,7 +70,7 @@ pub fn default_of(key: &str, base: &Path) -> Value {
     match key {
         "listen_port" | "challenge_port" => d.parse::<u16>().map_or(Value::Null, Into::into),
         "protected_asns" => d.split(',').collect(),
-        "data_dir" => base.to_string_lossy().into(),
+        "data_dir" if d.is_empty() => base.to_string_lossy().into(),
         "db_path" => base.join("hpm.db").to_string_lossy().into(),
         _ => d.into(),
     }
@@ -100,6 +106,12 @@ pub fn parse(key: &str, v: &Value) -> Result<Value, String> {
     let s = s.trim();
     if matches!(key, "listen_host" | "server_ip") && !(key == "server_ip" && s == "auto") && s.parse::<std::net::IpAddr>().is_err() {
         return Err(format!("{key}: geçerli bir IP adresi olmalı."));
+    }
+    if key == "log_listen" {
+        return match s.parse::<std::net::SocketAddr>() {
+            Ok(a) if a.ip().is_loopback() => Ok(s.into()),
+            _ => Err(format!("{key}: 127.0.0.1:port biçiminde olmalı.")),
+        };
     }
     // certificate: a file, auto (self-signed) or off (plain HTTP; for tests only)
     let is_path = match key {

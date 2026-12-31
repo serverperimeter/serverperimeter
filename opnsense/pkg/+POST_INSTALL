@@ -1,0 +1,7 @@
+/usr/local/etc/rc.d/configd restart
+/usr/local/opnsense/mvc/script/run_migrations.php OPNsense/ServerPerimeter
+/usr/local/etc/rc.configure_plugins POST_INSTALL
+/usr/local/sbin/configctl template reload OPNsense/ServerPerimeter
+/usr/local/sbin/configctl template reload OPNsense/Syslog
+. /etc/rc.conf.d/serverperimeter
+if [ "$serverperimeter_enable" = YES ]; then /usr/local/sbin/configctl serverperimeter restart; fi

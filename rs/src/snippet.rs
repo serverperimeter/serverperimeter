@@ -19,6 +19,7 @@ const USAGE: &str = "Fills in the HAProxy templates and, on request, merges them
 
     serverperimeter snippet socket                 admin-level stats socket path found in haproxy.cfg (empty if none)
     serverperimeter snippet render <dir>           writes the filled-in snippets, hpm.lua and an example config to <dir>
+    serverperimeter snippet blocks <frontend ...>  the same as JSON, for a program that keeps haproxy.cfg itself (OPNsense)
     serverperimeter snippet files                  creates the files HAProxy needs if they are missing: the map directory with
                                               empty maps, challenge.html, hpm.lua, country/ASN maps, Cloudflare addresses
     serverperimeter snippet apply [frontend ...]   merges into haproxy.cfg (default: every HTTP frontend) if `haproxy -c`
@@ -27,6 +28,8 @@ const USAGE: &str = "Fills in the HAProxy templates and, on request, merges them
 
 const PORT_PAIRS: [(u16, u16); 5] = [(9080, 9443), (8080, 8443), (10080, 10443), (18080, 18443), (28080, 28443)];
 const SYSLOG: &str = "127.0.0.1:514";
+/// The time of a request in UTC. On Linux HAProxy itself is started with TZ=UTC, which OPNsense gives no way to do.
+const TIME: &str = if cfg!(target_os = "freebsd") { "%[request_date(ms),ms_utime(%d/%b/%Y:%H:%M:%S.%3N)]" } else { "%tr" };
 /// Written later by the panel (rate limit exemptions, URL protection); the first configuration does not name them.
 const LATER_MAPS: [&str; 6] = ["rl_exempt", "url_rl", "url_rlw", "url_rln", "url_rla", "url_rls"];
 /// Starts a line of a merged frontend that ours replaces; `unmerge` puts the line back.
@@ -37,7 +40,8 @@ const END: &str = "# END SERVERPERIMETER";
 // ---------------- templates ----------------
 
 pub fn lua_path(cfg: &Config) -> String {
-    Path::new(&dirname(cfg.get("haproxy_cfg"))).join("hpm.lua").to_string_lossy().into_owned()
+    let beside = if cfg!(target_os = "freebsd") { cfg.get("map_dir").trim_end_matches('/') } else { cfg.get("haproxy_cfg") };
+    Path::new(&dirname(beside)).join("hpm.lua").to_string_lossy().into_owned()
 }
 
 fn haproxy_bin() -> String {
@@ -87,7 +91,8 @@ fn fill_text(cfg: &Config, text: &str, tune: &str, extra: &[(&str, &str)]) -> Re
             "CHALLENGE_PORT" => cfg.get("challenge_port").into(),
             "LUA" => lua_path(cfg),
             "STATS_SOCKET" => cfg.get("stats_socket").into(),
-            "SYSLOG" => SYSLOG.into(),
+            "SYSLOG" => Some(cfg.get("log_listen")).filter(|a| !a.is_empty()).unwrap_or(SYSLOG).into(),
+            "TIME" => TIME.into(),
             "CERT_DIR" => cfg.get("haproxy_certs").trim_end_matches('/').into(),
             _ => return Err(format!("no value for @{name}@")),
         })
@@ -425,6 +430,25 @@ fn render(cfg: &Config, dir: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// The blocks a merge would add. `socket` and tuning lines are left out: whoever asks writes the global section itself.
+fn blocks(cfg: &Config, names: &[&str]) -> Result<Value, String> {
+    let mut frontends = serde_json::Map::new();
+    let mut to_panel = String::new();
+    for name in names {
+        let body = rules(cfg, name)?;
+        let (body, last) = body.trim_end_matches('\n').rsplit_once('\n').ok_or("frontend-rules.cfg.tpl: only one line")?;
+        frontends.insert(name.to_string(), block(&format!("RULES {name}"), body).into());
+        to_panel = last.trim().into();
+    }
+    let backends = fill(cfg, "backends.cfg.tpl", &[])?;
+    Ok(serde_json::json!({
+        "global": block("GLOBAL", &format!("    lua-load {}", lua_path(cfg))),
+        "backends": format!("{BEGIN} BACKENDS\n{}\n{END} BACKENDS", backends.trim_end_matches('\n')),
+        "frontends": frontends,
+        "to_panel": to_panel,
+    }))
+}
+
 /// Puts a changed haproxy.cfg in place and says what is left to do.
 fn change(cfg: &Config, text: &str) -> Result<(), String> {
     let old = install(cfg, text)?;
@@ -438,6 +462,7 @@ pub fn command(cfg: &Config, args: &[String]) -> i32 {
     let current = || std::fs::read_to_string(cfg.get("haproxy_cfg")).map_err(|e| format!("{}: {e}", cfg.get("haproxy_cfg")));
     let done = match words.as_slice() {
         ["render", dir] => render(cfg, dir),
+        ["blocks", names @ ..] => blocks(cfg, names).map(|v| println!("{v}")),
         ["files"] => files(cfg, "/"),
         ["socket"] => current().map(|text| println!("{}", find_socket(&text).unwrap_or(""))),
         ["apply", only @ ..] => current().and_then(|text| {

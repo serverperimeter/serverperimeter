@@ -1,0 +1,7 @@
+# An upgrade comes by here too; only a removal takes the rules out of HAProxy.
+if [ -z "$PKG_UPGRADE" ]; then
+    /usr/local/opnsense/scripts/OPNsense/ServerPerimeter/haproxy.php protect none || echo "The rules could not be taken out of the HAProxy settings; HAProxy goes on with them. Remove the lines between BEGIN and END SERVERPERIMETER there."
+    /usr/local/etc/rc.d/serverperimeter onestop
+    rm -f /etc/rc.conf.d/serverperimeter
+fi
+exit 0

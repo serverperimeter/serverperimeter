@@ -1,0 +1,8 @@
+<menu>
+    <Services>
+        <ServerPerimeter VisibleName="ServerPerimeter" cssClass="fa fa-filter fa-fw">
+            <Settings order="10" url="/ui/serverperimeter"/>
+            <Log VisibleName="Log File" order="20" url="/ui/diagnostics/log/core/serverperimeter"/>
+        </ServerPerimeter>
+    </Services>
+</menu>

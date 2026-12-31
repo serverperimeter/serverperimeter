@@ -1,0 +1,25 @@
+<model>
+    <mount>//OPNsense/ServerPerimeter</mount>
+    <version>1.0.0</version>
+    <description>ServerPerimeter panel</description>
+    <items>
+        <general>
+            <enabled type="BooleanField">
+                <Required>Y</Required>
+                <Default>0</Default>
+            </enabled>
+            <address type="NetworkField">
+                <Required>Y</Required>
+                <Default>0.0.0.0</Default>
+                <NetMaskAllowed>N</NetMaskAllowed>
+                <WildcardEnabled>N</WildcardEnabled>
+            </address>
+            <port type="PortField">
+                <Required>Y</Required>
+                <Default>6969</Default>
+                <EnableRanges>N</EnableRanges>
+                <EnableWellKnown>N</EnableWellKnown>
+            </port>
+        </general>
+    </items>
+</model>

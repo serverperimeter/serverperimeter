@@ -1,0 +1,29 @@
+#!/bin/sh
+
+# PROVIDE: serverperimeter
+# REQUIRE: DAEMON
+# KEYWORD: shutdown
+#
+# The settings come from Services: ServerPerimeter (/etc/rc.conf.d/serverperimeter).
+
+. /etc/rc.subr
+
+name="serverperimeter"
+rcvar=serverperimeter_enable
+load_rc_config ${name}
+: ${serverperimeter_enable:="NO"}
+
+pidfile="/var/run/serverperimeter.pid"
+command="/usr/sbin/daemon"
+# started again when it ends; what it says goes to the system log
+command_args="-R 3 -S -T ${name} -P ${pidfile} /usr/local/serverperimeter/serverperimeter"
+start_precmd="${name}_prestart"
+
+serverperimeter_prestart()
+{
+    export PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+    export SP_HOST="${serverperimeter_address:-0.0.0.0}" SP_PORT="${serverperimeter_port:-6969}" TZ="${serverperimeter_tz:-UTC}"
+    /usr/local/opnsense/scripts/OPNsense/ServerPerimeter/setup.sh
+}
+
+run_rc_command "$1"

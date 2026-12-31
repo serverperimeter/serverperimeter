@@ -1,0 +1,18 @@
+<form>
+    <field>
+        <id>serverperimeter.general.enabled</id>
+        <label>Enable the panel</label>
+        <type>checkbox</type>
+    </field>
+    <field>
+        <id>serverperimeter.general.address</id>
+        <label>Listen address</label>
+        <type>text</type>
+        <help>The address of this firewall on which the panel answers. 0.0.0.0 means every address; the firewall rules decide who reaches it.</help>
+    </field>
+    <field>
+        <id>serverperimeter.general.port</id>
+        <label>Port</label>
+        <type>text</type>
+    </field>
+</form>
