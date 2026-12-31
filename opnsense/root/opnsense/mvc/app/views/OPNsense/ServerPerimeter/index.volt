@@ -52,6 +52,41 @@
             });
         }
 
+        function gui() {
+            ajaxGet(api + 'service/gui', {}, function (data) {
+                $('#guiBox').toggle(data.port === 80 || data.port === 443 || data.redirect === true);
+            });
+        }
+
+        $('#guiAct').click(function () {
+            const button = $(this);
+            const port = $('#guiPort').val().trim();
+            busy(button, true);
+            const address = 'https://' + location.hostname + ':' + port + '/ui/serverperimeter';
+            const moved = function () {
+                busy(button, false);
+                $('#guiBox').hide();
+                BootstrapDialog.show({
+                    type: BootstrapDialog.TYPE_WARNING,
+                    title: '{{ lang._('Open the new address now') }}',
+                    message: $('<div>').append(
+                        $('<p>').append($('<a>').attr({href: address, target: '_blank', rel: 'noopener'}).text(address)),
+                        $('<p style="margin: 0">').text('{{ lang._('The web GUI stays there once you have opened this page at the new address. If it cannot be reached, it is back at the old address after two minutes.') }}')
+                    )
+                });
+            };
+            // the web server restarts under this request: no answer is the usual one
+            $.ajax({url: api + 'service/moveGui', type: 'POST', dataType: 'json', data: {port: port}, timeout: 20000})
+                .done(function (data) {
+                    if (data.status === 'ok') {
+                        moved();
+                    } else {
+                        busy(button, false);
+                        show('{{ lang._('Nothing was changed') }}', data.message || '', BootstrapDialog.TYPE_DANGER);
+                    }
+                }).fail(moved);
+        });
+
         $('#reconfigureAct').SimpleActionButton({
             onPreAction: function () {
                 const saved = new $.Deferred();
@@ -92,6 +127,7 @@
 
         settings();
         sites();
+        gui();
     });
 </script>
 
@@ -107,6 +143,12 @@
 <div class="content-box" style="padding: 15px">
     <h2 style="margin-top: 0">{{ lang._('Protected sites') }}</h2>
     <p>{{ lang._('Visitors of these public services pass the rules you set in the panel. The rules are stored in the HAProxy settings of this firewall and are part of its backup.') }}</p>
+    <div class="alert alert-warning" id="guiBox" style="display: none">
+        <p>{{ lang._('The web GUI of OPNsense uses port 80 or 443, so HAProxy cannot serve sites there. Move the GUI to another port. To reach it from outside, allow the new port in the firewall rules first.') }}</p>
+        <label for="guiPort">{{ lang._('New port of the web GUI') }}</label>
+        <input type="text" id="guiPort" value="4443" inputmode="numeric" style="width: 80px; display: inline-block; margin: 0 8px">
+        <button class="btn btn-default" id="guiAct" type="button">{{ lang._('Move the web GUI') }} <i></i></button>
+    </div>
     <div class="alert alert-warning" id="haproxyOff" style="display: none">{{ lang._('HAProxy is switched off. Enable it under Services: HAProxy.') }}</div>
     <table class="table table-condensed" id="sites">
         <thead><tr><th>{{ lang._('Public service') }}</th><th>{{ lang._('Listens on') }}</th><th>{{ lang._('Note') }}</th></tr></thead>

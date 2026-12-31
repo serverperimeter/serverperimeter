@@ -30,6 +30,31 @@ class ServiceController extends ApiMutableServiceControllerBase
         return $said === 'OK' ? ['status' => 'ok'] : ['status' => 'failed', 'message' => $said];
     }
 
+    /** where the web GUI answers; asked at the port it was moved to, this confirms the move */
+    public function guiAction()
+    {
+        $backend = new Backend();
+        $gui = json_decode($backend->configdpRun('serverperimeter gui', ['state']), true);
+        if (!is_array($gui)) {
+            return [];
+        }
+        if ($gui['waiting'] && (int)$this->request->getServer('SERVER_PORT') === $gui['port']) {
+            $backend->configdpRun('serverperimeter gui', ['keep']);
+            $gui['waiting'] = false;
+        }
+        return $gui;
+    }
+
+    public function moveGuiAction()
+    {
+        $port = $this->request->isPost() ? $this->request->getPost('port') : null;
+        if (!is_string($port) || !preg_match('/^[0-9]{4,5}$/', $port)) {
+            return ['status' => 'failed', 'message' => gettext('Choose a port from 1024 to 65535.')];
+        }
+        $said = trim((new Backend())->configdpRun('serverperimeter guimove', [$port], false, 60));
+        return $said === 'OK' ? ['status' => 'ok'] : ['status' => 'failed', 'message' => $said];
+    }
+
     /** a new password for the panel's administrator; it is shown once and not kept */
     public function passwordAction()
     {

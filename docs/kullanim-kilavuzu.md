@@ -603,6 +603,8 @@ Lisans, bu sunucunun dışarı çıktığı IPv4 adresine aittir. Yönetici onu 
 2. Panel, lisans sunucusunun gördüğü adresi gösterir. Bu adrese kayıtlı lisans yoksa **Bu adrese lisans satın al** ya da
    **Var olan lisansı bu adrese taşı** bağlantısını kullanın, sonra **Şimdi denetle** düğmesine basın.
 
+OPNsense'te lisans ilk alındığında cihaza bağlanır; sonra adres değişebilir.
+
 Bundan sonra panel lisansı kendisi yeniler. Lisans sunucusuna makine kodunu, bu kurulumun rastgele numarasını, sunucunun son
 açılışını ayırt eden kodu, önceki yanıtın jetonunu ve program sürümünü gönderir; ziyaretçi ya da site verisi göndermez.
 **Otomatik yenilemeyi kapat** bunu durdurur, lisans bitiş tarihine kadar kalır.
@@ -611,6 +613,7 @@ açılışını ayırt eden kodu, önceki yanıtın jetonunu ve program sürüm�
 |---|---|
 | "Lisans sunucusuna ulaşılamadı" | Önce bir şey yapmanız gerekmez: lisans bitiş tarihine kadar geçerlidir ve panel yeniden dener. Sürerse sunucunun dışarıya HTTPS bağlantısı açabildiğine bakın |
 | Lisansınız olduğu hâlde "… için kayıtlı lisans yok" | Sunucunun adresi değişmiştir ya da lisans başka sunucuya aittir. Hesap sayfasında taşıyıp **Şimdi denetle** düğmesine basın |
+| "… için alınan lisans başka bir cihaza bağlı" (OPNsense) | Hesap sayfasında aktarıp **Şimdi denetle** düğmesine basın |
 | "… için lisans askıya alındı" | Hesabınızı açın; nedeni orada yazar |
 | "Bu lisans birden çok sunucuda kullanılıyor" | Gösterilen tarihe kadar her sunucu için ayrı lisans alın ya da öteki sunucularda paneli kapatın |
 

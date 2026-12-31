@@ -30,6 +30,21 @@ Then in OPNsense, **Services: ServerPerimeter**:
 
 The same line upgrades. Rules and history stay.
 
+## Sites on ports 80 and 443
+
+After installation the web GUI of OPNsense itself answers on 443 and redirects from 80, so HAProxy cannot use these ports. Restarting does not change that. Move the GUI first:
+
+1. Allow the new port, for example 4443, in the firewall rules for the address you manage the firewall from.
+2. Under **Services: ServerPerimeter** press **Move the web GUI** and open the address it shows. If nobody opens it within two minutes, the GUI goes back to its old port.
+3. Under **Services: HAProxy** create public services that listen on `0.0.0.0:80` and `0.0.0.0:443`, and allow both ports in the firewall rules.
+4. Choose the new services under **Protected sites**.
+
+## Licence
+
+A licence for a firewall is bound to the device, not to its address. Buy it for the address the firewall has now, then press **Get the licence for this server** under **Settings → Licence** in the panel. From then on the address may change as often as it likes.
+
+For new hardware, transfer the licence on the [account page](https://serverperimeter.com/account) and press the button on the new device.
+
 ## Good to know
 
 - **Rules of your own come first.** Actions linked to a public service in OPNsense run before ServerPerimeter is asked. A blocked visitor still gets your redirect; the page names such actions next to the site.

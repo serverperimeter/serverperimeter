@@ -606,6 +606,8 @@ A licence belongs to the IPv4 address this server uses for outgoing connections.
 2. The panel shows the address the licence server saw. If no licence is registered for it, press **Buy a licence for this
    address** or **Move an existing licence here**, then press **Check now**.
 
+On OPNsense the licence is bound to the device when it is fetched the first time; after that its address may change.
+
 From then on the panel renews the licence by itself. It sends the licence server a machine code, a random number of this
 installation, a code for the last start of the server, the token of the previous answer and the program version; no visitor or
 site data. **Turn off automatic renewal** stops that, and the licence stays until its end date.
@@ -614,6 +616,7 @@ site data. **Turn off automatic renewal** stops that, and the licence stays unti
 |---|---|
 | "The licence server could not be reached" | Nothing at first: the licence stays valid until its end date and the panel tries again. If it lasts, check that the server may open HTTPS connections |
 | "No licence is registered for …" although you have one | The address of the server changed, or the licence belongs to another server. Move it on the account page, then press **Check now** |
+| "The licence bought for … is bound to another device" (OPNsense) | Transfer it on the account page, then press **Check now** |
 | "The licence for … is suspended" | Open your account; the reason is there |
 | "This licence is in use on more than one server" | Buy a licence for each server, or stop the panel on the others, by the date shown |
 

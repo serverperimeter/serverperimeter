@@ -273,6 +273,9 @@ sent. If a firewall limits outgoing connections, allow HTTPS to that name.
 **When the licence server cannot be reached.** The stored licence stays valid until its own end date, about ten days after the
 last renewal. The panel tries again after 15 minutes, then less often, at least every 6.5 hours.
 
+**OPNsense.** There the licence is bound to the device by its first request, which must come from the address the licence was
+bought for. After that the address may change. See [opnsense.md](opnsense.md#licence).
+
 **Another server or another address.** Move the licence to the new address on the
 [account page](https://serverperimeter.com/account), then run `./serverperimeter licence check` on the new server. If the address
 of the same server changes, do the same.
