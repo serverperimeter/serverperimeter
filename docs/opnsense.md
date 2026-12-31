@@ -26,6 +26,8 @@ Then in OPNsense, **Services: ServerPerimeter**:
 3. Choose the sites under **Protected sites** and save.
 4. **Open the panel**. It answers on port 6969. The firewall rules decide who reaches it; do not open it to the internet.
 
+![The ServerPerimeter page in OPNsense: the panel's settings and the list of protected sites. The sites are examples](opnsense.png)
+
 The same line upgrades. Rules and history stay.
 
 ## Good to know
